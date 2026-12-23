@@ -1,0 +1,3226 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#1E3F35">
+<title>聖誕甲奔 · 野營執行手冊</title>
+<style>
+  :root {
+    --bg: #F6F4EE;
+    --surface: #FFFFFF;
+    --surface-2: #EFECE3;
+    --border: #E2DDD2;
+    --text: #1D2421;
+    --muted: #5C6661;
+    --primary: #1E3F35;
+    --primary-2: #2D5A4B;
+    --primary-soft: #E5EFEA;
+    --accent: #C86432;
+    --accent-soft: #FBECE4;
+    --warn: #A65D00;
+    --warn-bg: #FDF4E3;
+    --danger: #B4382F;
+    --danger-bg: #FCECEB;
+    --info: #225E7A;
+    --info-bg: #E7F2F7;
+    --shadow: 0 2px 10px rgba(29, 36, 33, 0.06);
+    --radius: 14px;
+    --frame-bg: #DFE4E1;
+  }
+
+  [data-theme="dark"] {
+    --bg: #121715;
+    --surface: #1A221F;
+    --surface-2: #232D29;
+    --border: #2E3B35;
+    --text: #ECF1EE;
+    --muted: #98A6A0;
+    --primary: #63B396;
+    --primary-2: #4A9479;
+    --primary-soft: #1E332C;
+    --accent: #E58654;
+    --accent-soft: #362219;
+    --warn: #F0B454;
+    --warn-bg: #332712;
+    --danger: #F07B72;
+    --danger-bg: #361C1A;
+    --info: #6DBEE0;
+    --info-bg: #162933;
+    --shadow: 0 2px 14px rgba(0, 0, 0, 0.35);
+    --frame-bg: #0A0D0C;
+  }
+
+  * {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", system-ui, sans-serif;
+    background: var(--frame-bg);
+    color: var(--text);
+    line-height: 1.5;
+    font-size: 15px;
+  }
+
+  .desktop-toolbar { display: none; }
+  .phone-notch { display: none; }
+
+  .app-shell {
+    width: 100%;
+    min-height: 100vh;
+    background: var(--bg);
+    display: flex;
+    flex-direction: column;
+    position: relative;
+  }
+
+  @media (min-width: 768px) {
+    body {
+      padding: 18px 16px 28px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .desktop-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+      max-width: 980px;
+      margin-bottom: 14px;
+      padding: 8px 14px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      box-shadow: var(--shadow);
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .desktop-toolbar .dt-title {
+      font-weight: 700;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .desktop-toolbar .dt-btns { display: flex; gap: 6px; }
+
+    .dt-btn {
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .dt-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+    [data-theme="dark"] .dt-btn.active { color: #101A16; }
+
+    body.mode-phone .app-shell {
+      width: 412px;
+      min-height: 820px;
+      height: 85vh;
+      max-height: 900px;
+      border-radius: 38px;
+      border: 9px solid #1C201E;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.25);
+      overflow: hidden;
+    }
+
+    body.mode-phone .phone-notch {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: #1E3F35;
+      color: rgba(255,255,255,0.92);
+      font-size: 11px;
+      font-weight: 600;
+      padding: 7px 20px 4px;
+      position: relative;
+      flex-shrink: 0;
+    }
+
+    body.mode-phone .phone-notch::after {
+      content: "";
+      position: absolute;
+      left: 50%;
+      top: 6px;
+      transform: translateX(-50%);
+      width: 78px;
+      height: 18px;
+      background: #1C201E;
+      border-radius: 999px;
+    }
+
+    body.mode-phone .app-main { overflow-y: auto; flex: 1; }
+    body.mode-phone .bottom-nav { position: sticky; bottom: 0; flex-shrink: 0; }
+
+    body.mode-desktop .app-shell {
+      width: 100%;
+      max-width: 980px;
+      min-height: calc(100vh - 95px);
+      border-radius: 20px;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      overflow: clip;
+    }
+    body.mode-desktop .bottom-nav { position: sticky; bottom: 0; }
+  }
+
+  /* Header */
+  .app-header {
+    background: #1E3F35;
+    color: #F7F5F0;
+    padding: calc(12px + env(safe-area-inset-top)) 14px 12px;
+    flex-shrink: 0;
+  }
+
+  [data-theme="dark"] .app-header {
+    background: #152620;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .header-row {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .app-title {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 800;
+    letter-spacing: 0.3px;
+  }
+
+  .app-subtitle {
+    margin: 2px 0 0;
+    font-size: 11.5px;
+    opacity: 0.85;
+  }
+
+  .header-right {
+    display: flex;
+    gap: 5px;
+    flex-shrink: 0;
+  }
+
+  .icon-btn {
+    border: 1px solid rgba(255,255,255,0.24);
+    background: rgba(255,255,255,0.12);
+    color: #FFFFFF;
+    border-radius: 999px;
+    padding: 5px 9px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    white-space: nowrap;
+  }
+
+  .icon-btn.active {
+    background: #E58654;
+    border-color: #E58654;
+    color: #FFFFFF;
+  }
+
+  .header-tools {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 6px;
+    margin-top: 10px;
+  }
+
+  .tool-btn {
+    border: 1px solid rgba(255,255,255,0.22);
+    background: rgba(255,255,255,0.11);
+    color: #FFFFFF;
+    border-radius: 10px;
+    padding: 6px 6px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    white-space: nowrap;
+  }
+
+  .tool-btn.active {
+    background: #E58654;
+    border-color: #F4B089;
+    color: #FFFFFF;
+  }
+
+  .kpi-strip {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 6px;
+    margin-top: 9px;
+  }
+
+  .kpi-box {
+    background: rgba(255,255,255,0.1);
+    border-radius: 9px;
+    padding: 6px 4px;
+    text-align: center;
+  }
+
+  .kpi-val {
+    font-size: 13px;
+    font-weight: 800;
+    line-height: 1.2;
+  }
+
+  .kpi-lbl {
+    font-size: 10px;
+    opacity: 0.8;
+    margin-top: 1px;
+  }
+
+  /* Edit & dirty banners */
+  .edit-banner {
+    display: none;
+    background: var(--accent-soft);
+    color: var(--accent);
+    border-bottom: 1px solid rgba(200,100,50,0.25);
+    padding: 7px 14px;
+    font-size: 12px;
+    font-weight: 700;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-shrink: 0;
+  }
+  body.editing-mode .edit-banner { display: flex; }
+
+  .dirty-banner {
+    display: none;
+    background: var(--warn-bg);
+    color: var(--warn);
+    border: 1px solid rgba(166,93,0,0.25);
+    border-radius: 12px;
+    padding: 8px 11px;
+    margin-bottom: 10px;
+    font-size: 12px;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .dirty-banner.show { display: flex; }
+
+  /* Main scrollable area */
+  .app-main {
+    flex: 1;
+    padding: 12px 13px calc(88px + env(safe-area-inset-bottom));
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .tab-panel { display: none; animation: fadeIn 0.16s ease; }
+  .tab-panel.active { display: block; }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(4px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Edit-only controls */
+  .edit-only { display: none !important; }
+  body.editing-mode .edit-only { display: inline-flex !important; }
+  body.editing-mode th.edit-only, body.editing-mode td.edit-only { display: table-cell !important; }
+  body.editing-mode .edit-only-block { display: block !important; }
+  .edit-only-block { display: none !important; }
+
+  .mini-edit-btn {
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+    color: var(--text);
+    border-radius: 8px;
+    padding: 3px 7px;
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+    align-items: center;
+    gap: 2px;
+    flex-shrink: 0;
+    white-space: nowrap;
+  }
+  .mini-edit-btn.accent {
+    background: var(--accent-soft);
+    border-color: rgba(200,100,50,0.35);
+    color: var(--accent);
+  }
+  .mini-edit-btn.danger {
+    background: var(--danger-bg);
+    border-color: rgba(180,56,47,0.3);
+    color: var(--danger);
+  }
+
+  .add-bar-btn {
+    width: 100%;
+    border: 1.5px dashed var(--accent);
+    background: var(--accent-soft);
+    color: var(--accent);
+    border-radius: 12px;
+    padding: 9px 12px;
+    font-size: 13px;
+    font-weight: 800;
+    cursor: pointer;
+    margin-bottom: 12px;
+    text-align: center;
+  }
+
+  /* Progress & Action Row */
+  .section-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+
+  .progress-wrap {
+    flex: 1;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 8px 11px;
+  }
+
+  .progress-meta {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    font-weight: 700;
+    margin-bottom: 5px;
+    color: var(--muted);
+  }
+  .progress-meta strong { color: var(--primary); }
+
+  .progress-track {
+    height: 7px;
+    background: var(--surface-2);
+    border-radius: 999px;
+    overflow: hidden;
+  }
+
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--primary), var(--accent));
+    width: 0%;
+    transition: width 0.25s ease;
+  }
+
+  .action-btn {
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    border-radius: 10px;
+    padding: 7px 11px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .action-btn.primary {
+    background: var(--primary);
+    color: #fff;
+    border-color: var(--primary);
+  }
+  [data-theme="dark"] .action-btn.primary { color: #101A16; }
+  .action-btn.accent {
+    background: var(--accent);
+    color: #fff;
+    border-color: var(--accent);
+  }
+  .action-btn.danger {
+    background: var(--danger-bg);
+    color: var(--danger);
+    border-color: rgba(180,56,47,0.3);
+  }
+  .action-btn.sm { padding: 4px 8px; font-size: 11px; }
+  .action-btn:active { transform: scale(0.97); }
+
+  /* Search & Filter Chips */
+  .search-wrap { position: relative; margin-bottom: 8px; }
+  .search-wrap span {
+    position: absolute;
+    left: 11px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 14px;
+    opacity: 0.55;
+  }
+  .search-input {
+    width: 100%;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    border-radius: 12px;
+    padding: 9px 12px 9px 35px;
+    font-size: 14px;
+    outline: none;
+  }
+
+  .chip-row {
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    padding-bottom: 6px;
+    margin-bottom: 8px;
+    scrollbar-width: none;
+  }
+  .chip-row::-webkit-scrollbar { display: none; }
+
+  .chip {
+    flex-shrink: 0;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--muted);
+    padding: 6px 12px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .chip.active {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: #FFFFFF;
+  }
+  [data-theme="dark"] .chip.active { color: #101A16; }
+
+  /* Meal header divider (for 全部 view in menu) */
+  .meal-divider {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin: 14px 0 8px;
+    padding: 8px 12px;
+    background: var(--primary-soft);
+    border-left: 4px solid var(--primary);
+    border-radius: 10px;
+  }
+  .meal-divider h3 {
+    margin: 0;
+    font-size: 14px;
+    color: var(--primary);
+  }
+  .meal-divider .md-sub {
+    font-size: 11px;
+    color: var(--muted);
+    margin-top: 2px;
+  }
+
+  /* Cards */
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    margin-bottom: 12px;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+  }
+
+  .card-head {
+    padding: 10px 13px;
+    background: var(--surface-2);
+    font-weight: 800;
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    cursor: pointer;
+    user-select: none;
+  }
+  .card-head-left {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    min-width: 0;
+    flex-wrap: wrap;
+  }
+  .card-head-right {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    flex-shrink: 0;
+  }
+  .card-head .count {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--muted);
+    background: var(--surface);
+    padding: 2px 8px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    white-space: nowrap;
+  }
+  .card-head .count.done {
+    background: var(--primary-soft);
+    color: var(--primary);
+    border-color: rgba(30,63,53,0.2);
+  }
+
+  .dish-note {
+    padding: 7px 13px;
+    font-size: 12px;
+    color: var(--muted);
+    background: rgba(0,0,0,0.015);
+    border-bottom: 1px solid var(--border);
+    line-height: 1.45;
+  }
+
+  .card-body.collapsed { display: none; }
+
+  /* Items */
+  .item-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 10px 13px;
+    border-top: 1px solid var(--border);
+    cursor: pointer;
+    transition: background 0.12s;
+  }
+  .item-row:first-child { border-top: none; }
+  .item-row:active { background: var(--surface-2); }
+  .item-row.checked { opacity: 0.56; }
+  .item-row.checked .item-name { text-decoration: line-through; }
+
+  .chk {
+    width: 21px;
+    height: 21px;
+    flex-shrink: 0;
+    margin-top: 1px;
+    accent-color: var(--primary);
+    cursor: pointer;
+  }
+
+  .item-content { flex: 1; min-width: 0; }
+  .item-top {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .item-name { font-weight: 700; font-size: 13.8px; }
+  .item-qty {
+    font-size: 12px;
+    font-weight: 800;
+    color: var(--primary);
+    white-space: nowrap;
+  }
+  .item-note {
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 2px;
+    line-height: 1.4;
+  }
+
+  .badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    margin-top: 5px;
+  }
+  .badge {
+    font-size: 10px;
+    font-weight: 700;
+    padding: 2px 6px;
+    border-radius: 6px;
+    background: var(--surface-2);
+    color: var(--muted);
+  }
+  .badge.cold { background: var(--info-bg); color: var(--info); }
+  .badge.adjust { background: var(--accent-soft); color: var(--accent); }
+  .badge.pending { background: var(--warn-bg); color: var(--warn); }
+  .badge.warn { background: var(--danger-bg); color: var(--danger); }
+  .badge.meal { background: var(--primary-soft); color: var(--primary); }
+  .badge.fire { background: var(--accent-soft); color: var(--accent); }
+  .badge.shared { background: var(--info-bg); color: var(--info); }
+
+  .callout {
+    border-radius: 12px;
+    padding: 9px 12px;
+    font-size: 12px;
+    line-height: 1.5;
+    margin-bottom: 11px;
+    border: 1px solid transparent;
+  }
+  .callout.warn { background: var(--warn-bg); color: var(--warn); border-color: rgba(166,93,0,0.2); }
+  .callout.info { background: var(--info-bg); color: var(--info); border-color: rgba(34,94,122,0.2); }
+  .callout.danger { background: var(--danger-bg); color: var(--danger); border-color: rgba(180,56,47,0.22); }
+
+  .phase-pill {
+    display: inline-block;
+    background: var(--primary);
+    color: #fff;
+    font-size: 11px;
+    font-weight: 800;
+    padding: 2px 7px;
+    border-radius: 6px;
+    margin-right: 4px;
+  }
+  [data-theme="dark"] .phase-pill { color: #101A16; }
+
+  .cooler-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  .cooler-card {
+    background: var(--info-bg);
+    border: 1px solid rgba(34,94,122,0.22);
+    border-radius: 12px;
+    padding: 9px;
+    font-size: 12px;
+  }
+  .cooler-card-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 4px;
+    margin-bottom: 4px;
+  }
+  .cooler-card h4 { margin: 0; font-size: 12.5px; color: var(--info); }
+  .cooler-layer {
+    background: var(--surface);
+    border-radius: 7px;
+    padding: 4px 6px;
+    margin-top: 4px;
+    font-size: 11px;
+    border-left: 3px solid var(--info);
+  }
+
+  /* Cooking Meal Section */
+  .meal-hero {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 13px;
+    margin-bottom: 12px;
+    box-shadow: var(--shadow);
+  }
+  .meal-hero-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+  .meal-hero h3 { margin: 0; font-size: 15.5px; color: var(--primary); }
+
+  .meta-pills { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+  .meta-pill {
+    background: var(--surface-2);
+    border-radius: 8px;
+    padding: 4px 8px;
+    font-size: 11.5px;
+    font-weight: 700;
+  }
+
+  .burner-grid { display: grid; grid-template-columns: 1fr; gap: 6px; margin-top: 6px; }
+  .burner-box {
+    background: var(--primary-soft);
+    border-radius: 10px;
+    padding: 8px 10px;
+    font-size: 12px;
+    display: flex;
+    gap: 8px;
+    align-items: flex-start;
+    justify-content: space-between;
+  }
+  .burner-box.fire { background: var(--accent-soft); }
+  .burner-box-main { display: flex; gap: 8px; align-items: flex-start; flex: 1; min-width: 0; }
+  .burner-tag {
+    background: var(--primary);
+    color: #fff;
+    border-radius: 6px;
+    padding: 2px 6px;
+    font-size: 11px;
+    font-weight: 800;
+    white-space: nowrap;
+  }
+  [data-theme="dark"] .burner-tag { color: #101A16; }
+  .burner-box.fire .burner-tag { background: var(--accent); color: #fff; }
+
+  .timer-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; align-items: center; }
+  .timer-btn {
+    border: 1px solid var(--accent);
+    background: var(--accent-soft);
+    color: var(--accent);
+    border-radius: 999px;
+    padding: 5px 10px;
+    font-size: 11.5px;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+  }
+
+  /* Gas Gauge */
+  .gas-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 13px;
+    margin-bottom: 12px;
+    box-shadow: var(--shadow);
+  }
+  .gas-card h4 { margin: 0 0 6px; font-size: 14px; }
+  .gas-bar-track {
+    height: 18px;
+    background: var(--surface-2);
+    border-radius: 999px;
+    overflow: hidden;
+    display: flex;
+    margin: 8px 0 6px;
+    border: 1px solid var(--border);
+  }
+  .gas-seg {
+    height: 100%;
+    font-size: 10px;
+    font-weight: 800;
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    white-space: nowrap;
+  }
+  .gas-legend { display: flex; flex-wrap: wrap; gap: 8px; font-size: 11px; color: var(--muted); }
+  .dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 4px; }
+
+  /* Matrix table */
+  .matrix-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  table.matrix { width: 100%; border-collapse: collapse; font-size: 11.5px; min-width: 340px; }
+  table.matrix th, table.matrix td {
+    border: 1px solid var(--border);
+    padding: 6px 6px;
+    text-align: left;
+    vertical-align: top;
+  }
+  table.matrix th {
+    background: var(--primary-soft);
+    color: var(--primary);
+    font-weight: 800;
+    font-size: 11px;
+  }
+
+  /* Bottom Navigation (5 items) */
+  .bottom-nav {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    padding: 5px 4px calc(7px + env(safe-area-inset-bottom));
+    z-index: 40;
+    box-shadow: 0 -2px 12px rgba(0,0,0,0.06);
+  }
+  .nav-btn {
+    border: none;
+    background: transparent;
+    color: var(--muted);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    padding: 5px 2px;
+    border-radius: 11px;
+    cursor: pointer;
+    font-size: 10.5px;
+    font-weight: 700;
+  }
+  .nav-btn .ico { font-size: 18px; line-height: 1.1; }
+  .nav-btn.active { color: var(--primary); background: var(--primary-soft); }
+
+  /* Floating Timer */
+  .floating-timer {
+    position: fixed;
+    right: 14px;
+    bottom: calc(74px + env(safe-area-inset-bottom));
+    background: var(--accent);
+    color: #fff;
+    padding: 8px 14px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 800;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.22);
+    display: none;
+    align-items: center;
+    gap: 8px;
+    z-index: 50;
+  }
+  .floating-timer.show { display: flex; }
+  .floating-timer button {
+    border: none;
+    background: rgba(255,255,255,0.22);
+    color: #fff;
+    border-radius: 999px;
+    width: 22px;
+    height: 22px;
+    cursor: pointer;
+    font-weight: 800;
+    line-height: 1;
+  }
+
+  /* Modals */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.52);
+    display: none;
+    align-items: flex-end;
+    justify-content: center;
+    z-index: 100;
+  }
+  .modal-backdrop.open { display: flex; }
+  @media (min-width: 768px) {
+    .modal-backdrop { align-items: center; }
+  }
+
+  .modal-sheet {
+    background: var(--surface);
+    color: var(--text);
+    width: 100%;
+    max-width: 460px;
+    max-height: 86vh;
+    border-radius: 20px 20px 0 0;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    box-shadow: 0 -8px 32px rgba(0,0,0,0.25);
+  }
+  @media (min-width: 768px) {
+    .modal-sheet { border-radius: 20px; }
+  }
+
+  .modal-head {
+    padding: 13px 16px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-weight: 800;
+    font-size: 15px;
+    gap: 8px;
+  }
+
+  .modal-body {
+    padding: 14px 16px 20px;
+    overflow-y: auto;
+  }
+
+  .modal-foot {
+    padding: 10px 16px calc(12px + env(safe-area-inset-bottom));
+    border-top: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    background: var(--surface);
+  }
+  .modal-foot-right { display: flex; gap: 8px; margin-left: auto; }
+
+  /* Form controls */
+  .form-group { margin-bottom: 11px; }
+  .form-label {
+    display: block;
+    font-size: 12px;
+    font-weight: 800;
+    color: var(--muted);
+    margin-bottom: 4px;
+  }
+  .form-input, .form-select, .form-textarea {
+    width: 100%;
+    border: 1px solid var(--border);
+    background: var(--bg);
+    color: var(--text);
+    border-radius: 10px;
+    padding: 9px 11px;
+    font-size: 14px;
+    font-family: inherit;
+    outline: none;
+  }
+  .form-input:focus, .form-select:focus, .form-textarea:focus {
+    border-color: var(--primary);
+    background: var(--surface);
+  }
+  .form-textarea { min-height: 76px; resize: vertical; }
+  .form-hint { font-size: 11px; color: var(--muted); margin-top: 3px; line-height: 1.4; }
+  .meal-chk-grid { display: flex; flex-wrap: wrap; gap: 6px; }
+  .meal-chk-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 5px 9px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: var(--bg);
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  /* Save modal cards */
+  .save-box {
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 12px;
+    margin-bottom: 10px;
+    background: var(--bg);
+  }
+  .save-box h4 { margin: 0 0 4px; font-size: 13.5px; }
+  .save-box p { margin: 0 0 9px; font-size: 12px; color: var(--muted); line-height: 1.45; }
+  .save-btn-row { display: flex; flex-wrap: wrap; gap: 7px; }
+
+  /* Restrictions modal */
+  .rest-item {
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 9px 11px;
+    margin-bottom: 8px;
+    background: var(--bg);
+  }
+  .rest-item.allergy { border-left: 4px solid var(--danger); }
+  .rest-item.avoid { border-left: 4px solid var(--warn); }
+  .rest-top { display: flex; justify-content: space-between; align-items: center; gap: 6px; font-weight: 800; font-size: 13.5px; }
+  .rest-impact { font-size: 12px; color: var(--muted); margin-top: 3px; }
+
+  .toast {
+    position: fixed;
+    left: 50%;
+    top: 18px;
+    transform: translateX(-50%) translateY(-20px);
+    background: #1D2421;
+    color: #fff;
+    padding: 9px 16px;
+    border-radius: 999px;
+    font-size: 12.5px;
+    font-weight: 700;
+    opacity: 0;
+    pointer-events: none;
+    transition: all 0.22s ease;
+    z-index: 150;
+    white-space: nowrap;
+    max-width: 92vw;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+  .empty-state {
+    text-align: center;
+    padding: 24px 14px;
+    color: var(--muted);
+    font-size: 13px;
+    background: var(--surface);
+    border: 1px dashed var(--border);
+    border-radius: 14px;
+  }
+
+  .card-body.collapsed + .dish-foot-edit { display: none; }
+  .dish-foot-edit {
+    padding: 7px 12px;
+    border-top: 1px dashed var(--border);
+    background: var(--bg);
+  }
+
+  @media print {
+    body { background: #fff; padding: 0; }
+    .desktop-toolbar, .bottom-nav, .phone-notch, .floating-timer, .header-tools, .header-right, .edit-banner, .dirty-banner, .search-wrap, .chip-row, .timer-row, .edit-only, .edit-only-block { display: none !important; }
+    .app-shell { width: 100% !important; height: auto !important; max-height: none !important; border: none !important; box-shadow: none !important; }
+    .tab-panel { display: block !important; page-break-after: always; }
+    .app-main { padding: 12px !important; }
+  }
+</style>
+</head>
+<body class="mode-phone">
+
+<div class="desktop-toolbar">
+  <div class="dt-title">⛺ 聖誕甲奔 · 可編輯離線版 HTML 手冊</div>
+  <div class="dt-btns">
+    <button class="dt-btn active" id="btnModePhone" type="button">📱 手機畫面</button>
+    <button class="dt-btn" id="btnModeDesktop" type="button">💻 寬版桌面</button>
+    <button class="dt-btn" id="btnPrint" type="button">🖨️ 列印</button>
+  </div>
+</div>
+
+<div class="app-shell">
+  <div class="phone-notch">
+    <span>9:41</span>
+    <span>5G 🔋</span>
+  </div>
+
+  <header class="app-header">
+    <div class="header-row">
+      <div style="min-width:0;">
+        <h1 class="app-title" id="headerTitle">聖誕甲奔 · 野營執行手冊</h1>
+        <p class="app-subtitle" id="headerSubtitle">15 人（16 人份計）｜負責 5 餐（不含 D1 晚）｜活水源・2–3hr</p>
+      </div>
+      <div class="header-right">
+        <button class="icon-btn" id="btnTheme" type="button" aria-label="深色模式">🌙</button>
+      </div>
+    </div>
+
+    <div class="header-tools">
+      <button class="tool-btn" id="btnEditMode" type="button">✏️ 編輯模式</button>
+      <button class="tool-btn" id="btnSaveModal" type="button">💾 儲存／匯出</button>
+      <button class="tool-btn" id="btnRestrictions" type="button">⚠️ 禁忌速查</button>
+    </div>
+
+    <div class="kpi-strip">
+      <div class="kpi-box">
+        <div class="kpi-val" id="kpiMeals">5 餐</div>
+        <div class="kpi-lbl">負責餐次</div>
+      </div>
+      <div class="kpi-box">
+        <div class="kpi-val" id="kpiShop">0/54</div>
+        <div class="kpi-lbl">已採買</div>
+      </div>
+      <div class="kpi-box">
+        <div class="kpi-val" id="kpiWater">18.1 L</div>
+        <div class="kpi-lbl">活水需煮</div>
+      </div>
+      <div class="kpi-box">
+        <div class="kpi-val" id="kpiGas">450g×3</div>
+        <div class="kpi-lbl">瓦斯規劃</div>
+      </div>
+    </div>
+  </header>
+
+  <div class="edit-banner" id="editBanner">
+    <span>✏️ 編輯模式中：可新增／修改，改動會自動存本機</span>
+    <button class="action-btn sm accent" id="btnBannerExport" type="button">匯出 HTML</button>
+  </div>
+
+  <main class="app-main" id="appMain">
+    <div class="dirty-banner" id="dirtyBanner">
+      <span>● <strong>有本機修改</strong>（尚未更新至檔案／GitHub）</span>
+      <button class="action-btn sm primary" id="btnDirtyExport" type="button">匯出覆蓋</button>
+    </div>
+
+    <!-- TAB 1: MEAL MENUS (WITH LINKED PURCHASE CHECKBOXES) -->
+    <section class="tab-panel active" id="tab-menus">
+      <div class="section-bar">
+        <div class="progress-wrap">
+          <div class="progress-meta">
+            <span id="menuProgLabel">食材採買進度（與採購頁連動）</span>
+            <strong id="menuProgText">0 / 0</strong>
+          </div>
+          <div class="progress-track"><div class="progress-fill" id="menuProgBar"></div></div>
+        </div>
+        <button class="action-btn" id="btnMenuOnlyUnbought" type="button">只看未買</button>
+      </div>
+
+      <div class="chip-row" id="menuMealTabs"></div>
+
+      <div class="callout info">
+        💡 每道菜底下的食材勾選框皆與「採購」頁<strong>即時連動</strong>。共用食材（如洋蔥、奶油、鹽）只要在任一餐勾選，所有餐次都會同步標示為已買。
+      </div>
+
+      <div id="menuContent"></div>
+    </section>
+
+    <!-- TAB 2: SHOPPING -->
+    <section class="tab-panel" id="tab-shopping">
+      <div class="section-bar">
+        <div class="progress-wrap">
+          <div class="progress-meta">
+            <span>採購總進度</span>
+            <strong id="shopProgText">0 / 0</strong>
+          </div>
+          <div class="progress-track"><div class="progress-fill" id="shopProgBar"></div></div>
+        </div>
+        <button class="action-btn primary" id="btnCopyUnbought" type="button">複製未買</button>
+      </div>
+
+      <button class="add-bar-btn edit-only-block" id="btnAddShoppingItem" type="button">＋ 新增採購食材</button>
+
+      <div class="search-wrap">
+        <span>🔍</span>
+        <input type="search" class="search-input" id="shopSearch" placeholder="搜尋食材、餐次、備註（例：奶油、D2晚）">
+      </div>
+
+      <div class="chip-row" id="shopFilters"></div>
+
+      <div id="shoppingList"></div>
+
+      <div style="text-align:center; margin-top:8px;">
+        <button class="action-btn" id="btnResetShop" type="button">↺ 重設採購勾選</button>
+      </div>
+    </section>
+
+    <!-- TAB 3: PREP -->
+    <section class="tab-panel" id="tab-prep">
+      <div class="section-bar">
+        <div class="progress-wrap">
+          <div class="progress-meta">
+            <span>事前準備進度</span>
+            <strong id="prepProgText">0 / 0</strong>
+          </div>
+          <div class="progress-track"><div class="progress-fill" id="prepProgBar"></div></div>
+        </div>
+        <button class="action-btn" id="btnResetPrep" type="button">重設</button>
+      </div>
+
+      <div class="cooler-grid" id="coolerGrid"></div>
+
+      <div class="callout warn">
+        ⚠️ <strong>保冷安全原則</strong>：抵達營地後請放帳篷外陰涼處並防野生動物翻找，<strong>切勿直接泡入溪水降溫</strong>（水溫通常高於 4°C，破袋亦會污染全隊水源）。
+      </div>
+
+      <div id="prepList"></div>
+    </section>
+
+    <!-- TAB 4: COOKING -->
+    <section class="tab-panel" id="tab-cooking">
+      <div class="chip-row" id="cookMealTabs"></div>
+      <div id="cookingContent"></div>
+    </section>
+
+    <!-- TAB 5: GEAR -->
+    <section class="tab-panel" id="tab-gear">
+      <div class="section-bar">
+        <div class="progress-wrap">
+          <div class="progress-meta">
+            <span>廚具與公裝清點</span>
+            <strong id="gearProgText">0 / 0</strong>
+          </div>
+          <div class="progress-track"><div class="progress-fill" id="gearProgBar"></div></div>
+        </div>
+        <button class="action-btn" id="btnResetGear" type="button">重設</button>
+      </div>
+
+      <div class="gas-card">
+        <h4>⛽ 瓦斯 450g × 3（共 1,350 g）消耗估算</h4>
+        <div class="gas-bar-track">
+          <div class="gas-seg" style="width:28%; background:#225E7A;">煮水 ~375g</div>
+          <div class="gas-seg" style="width:36%; background:#C86432;">煎炒/D3早 ~490g</div>
+          <div class="gas-seg" style="width:36%; background:#2D5A4B;">餘裕 ~485g</div>
+        </div>
+        <div class="gas-legend">
+          <span><span class="dot" style="background:#225E7A"></span>活水煮沸 18.1L（約 330–425 g）</span>
+          <span><span class="dot" style="background:#C86432"></span>煎炒燉煮＋D3早（約 330–645 g）</span>
+          <span><span class="dot" style="background:#2D5A4B"></span>總估約 660–1,070 g（一般天候足用）</span>
+        </div>
+        <div class="callout warn" style="margin:10px 0 0;">
+          冬季低溫＋強風會讓瓦斯罐結霜降壓、效率下降。建議搭配擋風板並兩罐輪換使用；若遇寒流或額外燒熱飲，可多備 1 罐 230g 備援。
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <span class="card-head-left">🔥 核心規劃廚具</span>
+          <span class="card-head-right">
+            <span class="count" id="coreGearCount">5 項</span>
+            <button class="mini-edit-btn accent edit-only" id="btnAddCoreGear" type="button">＋新增</button>
+          </span>
+        </div>
+        <div class="card-body" id="coreGearList"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <span class="card-head-left">📊 雙爐＋三盆＋雙鍋＋烤網 調度總表</span>
+          <span class="card-head-right">
+            <button class="mini-edit-btn accent edit-only" id="btnAddMatrix" type="button">＋新增列</button>
+          </span>
+        </div>
+        <div class="card-body" style="padding:10px;">
+          <div class="matrix-wrap">
+            <table class="matrix" id="gearMatrix"></table>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <span class="card-head-left">🧰 建議補齊的小工具與耗材</span>
+          <span class="card-head-right">
+            <span class="count" id="addGearCount">13 項</span>
+            <button class="mini-edit-btn accent edit-only" id="btnAddExtraGear" type="button">＋新增</button>
+          </span>
+        </div>
+        <div class="card-body" id="addGearList"></div>
+      </div>
+    </section>
+  </main>
+
+  <nav class="bottom-nav" aria-label="主要導覽">
+    <button class="nav-btn active" data-tab="menus" type="button">
+      <span class="ico">🍽️</span><span>菜單</span>
+    </button>
+    <button class="nav-btn" data-tab="shopping" type="button">
+      <span class="ico">🛒</span><span>採購</span>
+    </button>
+    <button class="nav-btn" data-tab="prep" type="button">
+      <span class="ico">🔪</span><span>準備</span>
+    </button>
+    <button class="nav-btn" data-tab="cooking" type="button">
+      <span class="ico">🍳</span><span>烹煮</span>
+    </button>
+    <button class="nav-btn" data-tab="gear" type="button">
+      <span class="ico">🧰</span><span>廚具</span>
+    </button>
+  </nav>
+</div>
+
+<!-- Floating Timer -->
+<div class="floating-timer" id="floatingTimer">
+  <span>⏱️ <span id="timerLabel">計時</span>：<span id="timerDisplay">00:00</span></span>
+  <button id="btnStopTimer" type="button" title="關閉計時">×</button>
+</div>
+
+<!-- Restrictions Modal -->
+<div class="modal-backdrop" id="restModal">
+  <div class="modal-sheet">
+    <div class="modal-head">
+      <span id="restModalTitle">⚠️ 隊員飲食禁忌與過敏速查</span>
+      <div style="display:flex; gap:6px;">
+        <button class="action-btn sm accent edit-only" id="btnAddRest" type="button">＋新增</button>
+        <button class="action-btn sm" id="btnCloseRest" type="button">關閉</button>
+      </div>
+    </div>
+    <div class="modal-body" id="restModalBody"></div>
+  </div>
+</div>
+
+<!-- Save / Export / Backup Modal -->
+<div class="modal-backdrop" id="saveModal">
+  <div class="modal-sheet">
+    <div class="modal-head">
+      <span>💾 儲存、匯出與 GitHub 更新</span>
+      <button class="action-btn sm" id="btnCloseSave" type="button">關閉</button>
+    </div>
+    <div class="modal-body">
+      <div class="save-box">
+        <h4>1️⃣ 本機瀏覽器儲存（這台裝置）</h4>
+        <p id="saveStatusText">目前尚未有本機修改，顯示為檔案原始內容。</p>
+        <div class="save-btn-row">
+          <button class="action-btn primary" id="btnForceLocalSave" type="button">立即儲存至本機</button>
+          <button class="action-btn" id="btnEditMeta" type="button">修改手冊標題／副標</button>
+        </div>
+      </div>
+
+      <div class="save-box">
+        <h4>2️⃣ 下載更新後的 index.html（同步給其他人用）</h4>
+        <p>把你剛改完的菜單、份量與步驟<strong>直接寫進檔案裡</strong>。將下載的 <code>index.html</code> 上傳覆蓋 GitHub 儲存庫的同名檔案，隊員打開連結就會看到最新版！</p>
+        <label style="display:flex; align-items:center; gap:6px; font-size:12px; margin-bottom:9px; cursor:pointer;">
+          <input type="checkbox" id="chkExportWithChecks"> 連同目前的「打勾狀態」一起打包（分享給隊員建議不勾）
+        </label>
+        <div class="save-btn-row">
+          <button class="action-btn accent" id="btnDownloadHtml" type="button">📥 下載更新後的 index.html</button>
+        </div>
+      </div>
+
+      <div class="save-box">
+        <h4>3️⃣ JSON 備份與還原</h4>
+        <p>可另外匯出資料備份，或在另一台手機／電腦匯入接著編輯。</p>
+        <div class="save-btn-row">
+          <button class="action-btn" id="btnExportJson" type="button">匯出 JSON</button>
+          <button class="action-btn" id="btnCopyJson" type="button">複製 JSON</button>
+          <label class="action-btn" style="cursor:pointer;">
+            匯入 JSON
+            <input type="file" id="inputImportJson" accept=".json,application/json" style="display:none;">
+          </label>
+        </div>
+      </div>
+
+      <div class="save-box" style="border-color:rgba(180,56,47,0.28);">
+        <h4>4️⃣ 還原成此檔案初始內容</h4>
+        <p>清除這台瀏覽器裡所有對菜單、清單與步驟的修改（可選擇是否保留勾選狀態）。</p>
+        <div class="save-btn-row">
+          <button class="action-btn danger" id="btnResetData" type="button">↺ 還原原始資料</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Universal Editor Modal -->
+<div class="modal-backdrop" id="editorModal">
+  <div class="modal-sheet">
+    <div class="modal-head">
+      <span id="editorTitle">編輯項目</span>
+      <button class="action-btn sm" id="btnCloseEditor" type="button">取消</button>
+    </div>
+    <div class="modal-body" id="editorBody"></div>
+    <div class="modal-foot">
+      <button class="action-btn danger" id="btnEditorDelete" type="button" style="display:none;">刪除</button>
+      <div class="modal-foot-right">
+        <button class="action-btn" id="btnEditorCancel" type="button">取消</button>
+        <button class="action-btn primary" id="btnEditorSave" type="button">儲存</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Toast -->
+<div class="toast" id="toast"></div>
+
+<!-- Embedded Data (Self-rewritten when downloading updated HTML) -->
+<script id="app-data-json" type="application/json">{"meta": {"title": "聖誕甲奔 · 野營手冊", "subtitle": "15人編制（16人份）｜負責5餐（不含D1晚）｜活水源・徒步2-3hr", "people": 15, "portions": 16, "foodWeightAdjKg": 32.62, "foodWeightRawKg": 32.79, "waterL": 18.1, "gasTotalG": 1350}, "menus": [{"mealId": "d2b", "dishes": [{"id": "dm_d2b_1", "name": "法式培根蛋吐司捲", "note": "去邊吐司壓扁夾起司捲起，外層斜纏培根沾蛋奶液煎至金黃，起鍋淋煉乳", "tag": "", "items": [{"id": "mi_1", "shopId": "b3", "name": "去邊白吐司", "amt": "840 g（24 片）", "note": "山下壓扁入硬盒"}, {"id": "mi_2", "shopId": "s1", "name": "培根", "amt": "480 g（24 片）", "note": "纏繞外層"}, {"id": "mi_3", "shopId": "s8", "name": "雞蛋", "amt": "660 g（約 12～14 顆）", "note": "山下先與鮮奶油打散裝水壺"}, {"id": "mi_4", "shopId": "d4", "name": "起司片", "amt": "240 g（約 12～14 片）", "note": "對半切夾內層"}, {"id": "mi_5", "shopId": "d2", "name": "動物性鮮奶油", "amt": "200 ml", "note": "混入蛋液"}, {"id": "mi_6", "shopId": "o6", "name": "鹽／海鹽", "amt": "3 g", "note": "蛋液調味"}, {"id": "mi_7", "shopId": "o5", "name": "糖（白糖／二砂）", "amt": "10 g", "note": "蛋液調味"}, {"id": "mi_8", "shopId": "d5", "name": "煉乳", "amt": "200 g", "note": "起鍋淋上"}]}, {"id": "dm_d2b_2", "name": "薯餅", "note": "接續培根逼出的油脂半煎炸，雙平底鍋並行", "tag": "", "items": [{"id": "mi_9", "shopId": "b5", "name": "冷凍薯餅", "amt": "1,100 g（15～20 片）", "note": ""}, {"id": "mi_10", "shopId": "u2", "name": "美乃滋", "amt": "估 100 g（1 小條）", "note": "表單未填克數"}]}, {"id": "dm_d2b_3", "name": "大冰奶（低溫建議熱／溫飲）", "note": "活水約 4,500 ml 沖煮；肉桂粉務必獨立放旁邊", "tag": "warn", "items": [{"id": "mi_11", "shopId": "p4", "name": "奶茶粉", "amt": "500 g", "note": "先試甜度再決定是否加黑糖"}, {"id": "mi_12", "shopId": "o4", "name": "黑糖", "amt": "80 g", "note": "酌量調整"}, {"id": "mi_13", "shopId": "o9", "name": "肉桂粉", "amt": "10 g", "note": "獨立分裝自取（謝詩涵不吃肉桂粉）"}]}]}, {"mealId": "d2l", "dishes": [{"id": "dm_d2l_1", "name": "不倒翁 Q 拉麵", "note": "煮麵水 4,500 ml；確認使用無辣版本或預先丟掉辣粉包", "tag": "", "items": [{"id": "mi_14", "shopId": "b2", "name": "不倒翁 Q 拉麵", "amt": "1,500 g（約 12～14 包）", "note": "張萃倫、謝詩涵不吃辣"}, {"id": "mi_15", "shopId": "o6", "name": "鹽／海鹽", "amt": "30 g", "note": "煮麵水用"}, {"id": "mi_16", "shopId": "o2", "name": "橄欖油", "amt": "20 ml", "note": "煮麵水防沾黏"}]}, {"id": "dm_d2l_2", "name": "天使紅蝦白醬明太子", "note": "蝦仁建議改買去頭殼熟凍／急凍；明太子務必關火再拌入", "tag": "adjust", "items": [{"id": "mi_17", "shopId": "s2", "name": "天使紅蝦（建議改去殼蝦仁）", "amt": "1,000 g", "note": "留意古靖急性過敏史"}, {"id": "mi_18", "shopId": "d2", "name": "動物性鮮奶油", "amt": "400 ml", "note": ""}, {"id": "mi_19", "shopId": "d1", "name": "牛奶（建議改全脂保久乳）", "amt": "800 ml", "note": "免佔保冷袋空間"}, {"id": "mi_20", "shopId": "s3", "name": "明太子", "amt": "300 g", "note": "關火後拌入；留意古靖過敏史"}, {"id": "mi_21", "shopId": "v1", "name": "洋蔥", "amt": "480 g（約 2 顆）", "note": "山下切細丁"}, {"id": "mi_22", "shopId": "v2", "name": "櫛瓜／節瓜", "amt": "800 g", "note": "半月形 0.5 cm"}, {"id": "mi_23", "shopId": "d3", "name": "奶油（無鹽）", "amt": "80 g", "note": "炒油麵糊白醬"}, {"id": "mi_24", "shopId": "o3", "name": "低筋麵粉", "amt": "40 g", "note": "山下先過篩"}, {"id": "mi_25", "shopId": "o6", "name": "鹽／海鹽", "amt": "8 g", "note": "白醬調味"}, {"id": "mi_26", "shopId": "o7", "name": "黑胡椒", "amt": "8 g", "note": "白醬調味"}]}, {"id": "dm_d2l_3", "name": "蜂蜜檸檬（松針）汽水", "note": "過濾活水 4,500 ml；建議取消野外松針改用無糖氣泡水錠／粉", "tag": "pending", "items": [{"id": "mi_27", "shopId": "p5", "name": "蜂蜜", "amt": "100 g", "note": ""}, {"id": "mi_28", "shopId": "v10", "name": "檸檬", "amt": "300 g（約 3～4 顆）", "note": ""}, {"id": "mi_29", "shopId": "o5", "name": "糖（白糖／二砂）", "amt": "150 g", "note": ""}, {"id": "mi_30", "shopId": "u4", "name": "松針（建議改氣泡水錠／粉）", "amt": "原 300 g → 建議 16～20 錠", "note": "避誤採有毒紅豆杉"}]}]}, {"mealId": "d2d", "dishes": [{"id": "dm_d2d_1", "name": "厚切翼板牛排佐紅酒醬", "note": "大火每面煎封 1.5～2 分，加奶油香草淋油；靜置 5～8 分再切", "tag": "", "items": [{"id": "mi_31", "shopId": "s4", "name": "厚切翼板牛排", "amt": "2,800 g", "note": "厚切 2～2.5 cm"}, {"id": "mi_32", "shopId": "v7", "name": "蒜頭／大蒜", "amt": "80 g", "note": "切蒜片或先炸蒜酥"}, {"id": "mi_33", "shopId": "o10", "name": "乾燥迷迭香", "amt": "10 g", "note": ""}, {"id": "mi_34", "shopId": "o11", "name": "乾燥羅勒", "amt": "10 g", "note": ""}, {"id": "mi_35", "shopId": "o12", "name": "其他香草（「草」）", "amt": "10 g", "note": "建議百里香或義式綜合香料"}, {"id": "mi_36", "shopId": "d3", "name": "奶油", "amt": "100 g", "note": "煎牛排淋油增香"}, {"id": "mi_37", "shopId": "o6", "name": "鹽／海鹽", "amt": "25 g", "note": ""}, {"id": "mi_38", "shopId": "o7", "name": "黑胡椒", "amt": "15 g", "note": ""}, {"id": "mi_39", "shopId": "u3", "name": "紅酒醬（神秘配方）", "amt": "估 300 ml/g", "note": "待確認調製與攜帶者"}]}, {"id": "dm_d2d_2", "name": "黑麵包", "note": "塗奶油後以平底鍋或烤網邊緣烘烤微酥", "tag": "", "items": [{"id": "mi_40", "shopId": "b4", "name": "黑麥麵包／歐包", "amt": "1,600 g（約 3～4 條）", "note": "切 2 cm 厚片"}, {"id": "mi_41", "shopId": "d3", "name": "奶油", "amt": "100 g", "note": "塗抹用"}]}, {"id": "dm_d2d_3", "name": "普羅旺斯燉菜（營火鋁箔）", "note": "分裝 4～5 大包，內層必墊烘焙紙防番茄酸蝕，外包 2 層加厚鋁箔", "tag": "fire", "items": [{"id": "mi_42", "shopId": "v3", "name": "番茄", "amt": "1,280 g", "note": "建議聖女小番茄免切"}, {"id": "mi_43", "shopId": "v2", "name": "櫛瓜／節瓜", "amt": "960 g", "note": "2.5～3 cm 滾刀塊"}, {"id": "mi_44", "shopId": "v5", "name": "玉米筍", "amt": "600 g（約 4 盒）", "note": "斜切段"}, {"id": "mi_45", "shopId": "v6", "name": "紅黃甜椒", "amt": "600 g（約 3 顆）", "note": "勿買青椒（謝雋昇不吃）"}, {"id": "mi_46", "shopId": "v1", "name": "洋蔥", "amt": "300 g", "note": "2 cm 塊狀"}, {"id": "mi_47", "shopId": "v7", "name": "蒜頭／大蒜", "amt": "80 g", "note": "保留整瓣勿切末"}, {"id": "mi_48", "shopId": "o2", "name": "橄欖油", "amt": "建議 80 ml（原 20 ml）", "note": ""}, {"id": "mi_49", "shopId": "o6", "name": "鹽／海鹽", "amt": "8 g", "note": ""}, {"id": "mi_50", "shopId": "o7", "name": "黑胡椒", "amt": "10 g", "note": ""}]}, {"id": "dm_d2d_4", "name": "玉米火腿巧達濃湯", "note": "已修正液體與增稠比例：水 2,400 ml＋保久乳 1,600 ml = 4L 總湯量（1:1 油粉比）", "tag": "adjust", "items": [{"id": "mi_51", "shopId": "p1", "name": "玉米粒罐頭", "amt": "500 g（約 2 罐）", "note": "連湯汁一起下鍋"}, {"id": "mi_52", "shopId": "s5", "name": "厚切煙燻火腿", "amt": "300 g", "note": "山下切丁"}, {"id": "mi_53", "shopId": "d1", "name": "牛奶（建議改全脂保久乳）", "amt": "1,600 ml", "note": "起鍋前轉小火倒入"}, {"id": "mi_54", "shopId": "v1", "name": "洋蔥", "amt": "300 g", "note": "切細丁"}, {"id": "mi_55", "shopId": "p8", "name": "康寶湯粉／雞粉", "amt": "建議 50 g（原 300 g）", "note": "不具增稠效果，下修防死鹹"}, {"id": "mi_56", "shopId": "d3", "name": "奶油", "amt": "建議 120 g（原 50 g）", "note": "與低粉維持 1:1 油粉比"}, {"id": "mi_57", "shopId": "o3", "name": "低筋麵粉", "amt": "120 g", "note": "山下先過篩"}, {"id": "mi_58", "shopId": "o6", "name": "鹽／海鹽", "amt": "10 g（試味再補）", "note": "火腿與湯粉已含鈉"}, {"id": "mi_59", "shopId": "o4", "name": "黑糖（建議省略）", "amt": "原 50 g（建議改白糖 0～15 g）", "note": "避免濃湯色澤發褐"}, {"id": "mi_60", "shopId": "o7", "name": "黑胡椒", "amt": "8 g", "note": ""}]}, {"id": "dm_d2d_5", "name": "焦糖蘋果派（營火鋁箔）", "note": "蘋果現場削皮切塊，墊烘焙紙＋雙層鋁箔放炭灰旁悶 15～20 分，起鍋鋪餅乾與布丁", "tag": "fire", "items": [{"id": "mi_61", "shopId": "v9", "name": "蘋果", "amt": "2,000 g（8 顆）", "note": "整顆帶上山防氧化"}, {"id": "mi_62", "shopId": "o4", "name": "黑糖", "amt": "200 g", "note": ""}, {"id": "mi_63", "shopId": "p3", "name": "果乾", "amt": "200 g", "note": "蔓越莓乾／葡萄乾"}, {"id": "mi_64", "shopId": "p2", "name": "餅乾（蘋果派底）", "amt": "500 g", "note": "避開堅果類"}, {"id": "mi_65", "shopId": "d3", "name": "奶油", "amt": "100 g", "note": ""}, {"id": "mi_66", "shopId": "d6", "name": "布丁", "amt": "300 g", "note": "帶原盒防壓碎"}]}]}, {"mealId": "d3b", "dishes": [{"id": "dm_d3b_1", "name": "超級甜巧克力彩虹脆片（待定案更換）", "note": "表單備註「早上想吃鹹食！！謝謝大廚\u003c3」；建議改蔥抓餅夾蛋起司（16 片）或玉米濃湯鹹粥", "tag": "pending", "items": [{"id": "mi_67", "shopId": "u1", "name": "D3 早餐：巧克力彩虹脆片", "amt": "未填（建議改鹹食）", "note": "翁上恩嚴禁超甜可可脆片"}]}]}, {"mealId": "d3l", "dishes": [{"id": "dm_d3l_1", "name": "乾燥飯", "note": "用水 2,000 ml 沖煮，起鍋拌香油蓋鍋保溫", "tag": "", "items": [{"id": "mi_68", "shopId": "b1", "name": "乾燥飯", "amt": "1,600 g", "note": ""}, {"id": "mi_69", "shopId": "o1", "name": "香油", "amt": "15～20 ml", "note": "起鍋拌飯"}]}, {"id": "dm_d3l_2", "name": "有人點餐的打拋豬", "note": "山下炒熟冷凍，營地加 200 ml 水覆熱收汁（確認無辣版）", "tag": "", "items": [{"id": "mi_70", "shopId": "s6", "name": "豬絞肉", "amt": "1,500 g", "note": "選 3:7 肥瘦比"}, {"id": "mi_71", "shopId": "p6", "name": "打拋豬醬汁", "amt": "500 g", "note": "無辣版（張萃倫、謝詩涵不吃辣）"}, {"id": "mi_72", "shopId": "v3", "name": "番茄", "amt": "400 g", "note": ""}]}, {"id": "dm_d3l_3", "name": "椒鹽四季豆炒豆干絲", "note": "大火快炒，起鍋撒胡椒鹽與香油", "tag": "", "items": [{"id": "mi_73", "shopId": "v4", "name": "四季豆", "amt": "1,200 g", "note": "山下掐頭尾"}, {"id": "mi_74", "shopId": "s9", "name": "豆干", "amt": "450 g", "note": "切絲"}, {"id": "mi_75", "shopId": "v7", "name": "蒜頭／大蒜", "amt": "80 g", "note": "切末爆香"}, {"id": "mi_76", "shopId": "o8", "name": "胡椒鹽", "amt": "10 g", "note": ""}, {"id": "mi_77", "shopId": "o1", "name": "香油", "amt": "50 ml", "note": ""}]}, {"id": "dm_d3l_4", "name": "味噌海鮮櫛瓜捲", "note": "原表註記可「製作完成冷凍處理」或現場以削皮刀刨櫛瓜捲花枝漿用奶油煎熟", "tag": "", "items": [{"id": "mi_78", "shopId": "s7", "name": "花枝漿", "amt": "300 g（原表截斷待確認）", "note": "留意古靖過敏史"}, {"id": "mi_79", "shopId": "v2", "name": "櫛瓜／節瓜", "amt": "900 g（3 根）", "note": "現場刨片用削皮刀"}, {"id": "mi_80", "shopId": "d3", "name": "奶油", "amt": "150 g", "note": "煎櫛瓜捲"}, {"id": "mi_81", "shopId": "v1", "name": "洋蔥", "amt": "80 g", "note": "切細碎拌花枝漿"}, {"id": "mi_82", "shopId": "v8", "name": "青蔥", "amt": "50 g", "note": "切蔥花拌花枝漿"}, {"id": "mi_83", "shopId": "p7", "name": "味噌", "amt": "1 大匙（約 15～18 g）", "note": ""}, {"id": "mi_84", "shopId": "o7", "name": "黑胡椒", "amt": "1/2 小匙（約 2 g）", "note": ""}]}]}], "shopping": [{"category": "肉類、海鮮、蛋豆", "icon": "🥩", "items": [{"id": "s1", "name": "培根", "qty": "480 g", "rawNote": "24 片，選一般長片較好纏繞吐司捲", "meals": ["D2早"], "tag": "cold"}, {"id": "s2", "name": "天使紅蝦（建議改去殼蝦仁）", "qty": "1,000 g", "rawNote": "原表寫天使紅蝦；帶頭全蝦 D2 午易黑頭粉爛，建議改買熟凍或急凍去頭去殼蝦仁", "meals": ["D2午"], "tag": "adjust", "warn": "禁忌：古靖有急性過敏史，請先確認"}, {"id": "s3", "name": "明太子", "qty": "300 g", "rawNote": "條狀／去膜，務必關火後再拌入防魚卵結塊", "meals": ["D2午"], "tag": "cold", "warn": "禁忌：古靖有急性過敏史，請先確認"}, {"id": "s4", "name": "厚切翼板牛排", "qty": "2,800 g", "rawNote": "厚度約 2～2.5 cm，分袋平鋪冷凍", "meals": ["D2晚"], "tag": "cold"}, {"id": "s5", "name": "厚切煙燻火腿", "qty": "300 g", "rawNote": "巧達濃湯用，山下切丁", "meals": ["D2晚"], "tag": "cold"}, {"id": "s6", "name": "豬絞肉", "qty": "1,500 g", "rawNote": "選 3:7 肥瘦比；山下預先炒香打拋豬後冷凍", "meals": ["D3午"], "tag": "cold"}, {"id": "s7", "name": "花枝漿", "qty": "300 g", "rawNote": "表單數值遭截斷為「30...」，採買前請確認為總重 300g 或每人 30g（480g）", "meals": ["D3午"], "tag": "pending", "warn": "禁忌：古靖有急性過敏史，請先確認"}, {"id": "s8", "name": "雞蛋", "qty": "660 g（約 12～14 顆）", "rawNote": "去殼淨重；已扣 D1 晚 800g，買 1～2 盒最穩", "meals": ["D2早"], "tag": "cold"}, {"id": "s9", "name": "豆干", "qty": "450 g", "rawNote": "五香或原味黃豆干，山下切絲", "meals": ["D3午"], "tag": "cold"}]}, {"category": "生鮮蔬果", "icon": "🥦", "items": [{"id": "v1", "name": "洋蔥", "qty": "1,160 g（約 5～6 顆）", "rawNote": "D2午 480g＋D2晚燉菜 300g＋濃湯 300g＋D3午 80g（已扣 D1 晚 640g）", "meals": ["D2午", "D2晚", "D3午"]}, {"id": "v2", "name": "櫛瓜／節瓜", "qty": "2,660 g（約 9～10 條）", "rawNote": "D2午 800g＋D2晚 960g＋D3午 900g（3 根）", "meals": ["D2午", "D2晚", "D3午"]}, {"id": "v3", "name": "番茄", "qty": "1,680 g", "rawNote": "D2晚 1,280g（建議選聖女小番茄免切耐壓）＋D3午 400g", "meals": ["D2晚", "D3午"]}, {"id": "v4", "name": "四季豆", "qty": "1,200 g", "rawNote": "山下掐頭尾折段", "meals": ["D3午"]}, {"id": "v5", "name": "玉米筍", "qty": "600 g（約 4 盒）", "rawNote": "已扣 D1 晚 300g；帶殼更耐壓", "meals": ["D2晚"]}, {"id": "v6", "name": "紅黃甜椒", "qty": "600 g（約 3 顆）", "rawNote": "已扣 D1 晚 300g；切勿誤買青椒", "meals": ["D2晚"], "warn": "禁忌：謝雋昇不吃青椒（與紅黃甜椒分清）"}, {"id": "v7", "name": "蒜頭／大蒜", "qty": "240 g（約 5～6 球）", "rawNote": "牛排 80g＋燉菜 80g（保留整瓣）＋四季豆 80g（已扣 D1 晚 35g）", "meals": ["D2晚", "D3午"]}, {"id": "v8", "name": "青蔥", "qty": "50 g", "rawNote": "已扣 D1 晚 80g；僅 D3 午櫛瓜捲預處理切蔥花", "meals": ["D3午"]}, {"id": "v9", "name": "蘋果", "qty": "2,000 g（8 顆）", "rawNote": "選偏脆富士或青蘋果；整顆帶上山防氧化，營地削皮", "meals": ["D2晚"]}, {"id": "v10", "name": "檸檬", "qty": "300 g（約 3～4 顆）", "rawNote": "蜂蜜檸檬飲用", "meals": ["D2午"]}]}, {"category": "主食、烘焙、冷凍", "icon": "🍞", "items": [{"id": "b1", "name": "乾燥飯", "qty": "1,600 g", "rawNote": "已扣 D1 晚 1,600g；僅 D3 午使用", "meals": ["D3午"]}, {"id": "b2", "name": "不倒翁 Q 拉麵", "qty": "1,500 g（約 12～14 包）", "rawNote": "選無辣純麵體，或出發前預先剔除辣粉包", "meals": ["D2午"], "warn": "禁忌：張萃倫、謝詩涵不吃辣"}, {"id": "b3", "name": "去邊白吐司", "qty": "840 g（24 片）", "rawNote": "表單特別註明去邊；山下壓扁入硬盒防壓爛", "meals": ["D2早"]}, {"id": "b4", "name": "黑麥麵包／歐包", "qty": "1,600 g（約 3～4 條）", "rawNote": "選扎實耐壓款，預先切 2 cm 厚片", "meals": ["D2晚"]}, {"id": "b5", "name": "冷凍薯餅", "qty": "1,100 g（15～20 片）", "rawNote": "維持冷凍放入保冷袋", "meals": ["D2早"], "tag": "cold"}]}, {"category": "乳製品與甜點", "icon": "🧈", "items": [{"id": "d1", "name": "牛奶（建議改全脂保久乳）", "qty": "2,400 ml", "rawNote": "D2午 800ml＋D2晚濃湯 1,600ml；改保久乳免佔保冷袋空間且較耐放", "meals": ["D2午", "D2晚"], "tag": "adjust"}, {"id": "d2", "name": "動物性鮮奶油", "qty": "600 ml", "rawNote": "D2早 200ml＋D2午 400ml，建議分兩盒裝", "meals": ["D2早", "D2午"], "tag": "cold"}, {"id": "d3", "name": "奶油", "qty": "建議 650 g（原表 580 g）", "rawNote": "D2午無鹽80＋牛排100＋黑麵包100＋濃湯50（建議補至120達1:1油粉比）＋蘋果派100＋櫛瓜捲150", "meals": ["D2午", "D2晚", "D3午"], "tag": "adjust"}, {"id": "d4", "name": "起司片", "qty": "240 g（約 12～14 片）", "rawNote": "切達起司，對半切夾入吐司捲", "meals": ["D2早"], "tag": "cold"}, {"id": "d5", "name": "煉乳", "qty": "200 g", "rawNote": "軟管條裝最方便攜帶與擠壓", "meals": ["D2早"]}, {"id": "d6", "name": "布丁", "qty": "300 g", "rawNote": "焦糖蘋果派用，帶原盒防壓碎", "meals": ["D2晚"], "tag": "cold"}]}, {"category": "乾貨、罐頭、醬料", "icon": "🥫", "items": [{"id": "p1", "name": "玉米粒罐頭", "qty": "500 g（約 2 罐）", "rawNote": "易開罐裝，連罐頭玉米汁一起入鍋煮濃湯", "meals": ["D2晚"]}, {"id": "p2", "name": "餅乾（蘋果派底）", "qty": "500 g", "rawNote": "建議蓮花焦糖餅乾或消化餅；留意避開含堅果成分", "meals": ["D2晚"]}, {"id": "p3", "name": "果乾", "qty": "200 g", "rawNote": "蔓越莓乾或葡萄乾", "meals": ["D2晚"]}, {"id": "p4", "name": "奶茶粉", "qty": "500 g", "rawNote": "注意產品本身含糖度，再決定是否補黑糖", "meals": ["D2早"]}, {"id": "p5", "name": "蜂蜜", "qty": "100 g", "rawNote": "軟瓶擠壓裝防滲漏", "meals": ["D2午"]}, {"id": "p6", "name": "打拋豬醬汁", "qty": "500 g", "rawNote": "務必選購不辣版本", "meals": ["D3午"], "warn": "禁忌：張萃倫、謝詩涵不吃辣"}, {"id": "p7", "name": "味噌", "qty": "1 大匙（約 15～18 g）", "rawNote": "僅 D3 午櫛瓜捲用；原 D1 晚味噌湯粉 300g 已移除", "meals": ["D3午"]}, {"id": "p8", "name": "康寶湯粉／雞粉", "qty": "建議 50 g（原表 300 g）", "rawNote": "不具備增稠效果；對 4,000ml 湯底下修至 45～50g 才不會死鹹", "meals": ["D2晚"], "tag": "adjust"}]}, {"category": "油脂、調味、香料", "icon": "🧂", "items": [{"id": "o1", "name": "香油", "qty": "70 ml", "rawNote": "已扣 D1 晚 20ml；D3 午飯 15～20ml＋四季豆 50ml", "meals": ["D3午"]}, {"id": "o2", "name": "橄欖油", "qty": "建議 100 ml（原表 40 ml）", "rawNote": "煮麵水 20ml＋燉菜建議由 20ml 增至 80ml", "meals": ["D2午", "D2晚"], "tag": "adjust"}, {"id": "o3", "name": "低筋麵粉", "qty": "160 g", "rawNote": "D2午 40g＋D2晚濃湯 120g（建議山下先過篩分袋）", "meals": ["D2午", "D2晚"]}, {"id": "o4", "name": "黑糖", "qty": "建議 280 g（原表 330 g）", "rawNote": "奶茶 80g＋蘋果派 200g；濃湯原填 50g 建議省略或改白糖 15g 防湯色發褐", "meals": ["D2早", "D2晚"], "tag": "adjust"}, {"id": "o5", "name": "糖（白糖／二砂）", "qty": "160 g", "rawNote": "D2早蛋液 10g＋D2午檸檬飲 150g（濃湯若需可另預留 15g）", "meals": ["D2早", "D2午"]}, {"id": "o6", "name": "鹽／海鹽", "qty": "84 g", "rawNote": "已扣 D1 晚 12g；早3＋午(30+8)＋晚(25+8+10)，濃湯試味再補", "meals": ["D2早", "D2午", "D2晚"]}, {"id": "o7", "name": "黑胡椒", "qty": "43 g", "rawNote": "午8＋晚(15+10+8)＋D3午 1/2 小匙（約 2g）", "meals": ["D2午", "D2晚", "D3午"]}, {"id": "o8", "name": "胡椒鹽", "qty": "10 g", "rawNote": "四季豆炒豆干絲用", "meals": ["D3午"]}, {"id": "o9", "name": "肉桂粉", "qty": "10 g", "rawNote": "獨立小袋裝，現場由隊員自行撒用", "meals": ["D2早"], "warn": "禁忌：謝詩涵不吃肉桂粉（勿直接拌入大鍋）"}, {"id": "o10", "name": "乾燥迷迭香", "qty": "10 g", "rawNote": "牛排用", "meals": ["D2晚"]}, {"id": "o11", "name": "乾燥羅勒", "qty": "10 g", "rawNote": "牛排用", "meals": ["D2晚"]}, {"id": "o12", "name": "其他香草（「草」）", "qty": "10 g", "rawNote": "牛排用，建議選百里香或義式綜合香料", "meals": ["D2晚"]}]}, {"category": "待確認／未填克數", "icon": "❓", "items": [{"id": "u1", "name": "D3 早餐：巧克力彩虹脆片（建議改鹹食）", "qty": "未填", "rawNote": "表單備註「早上想吃鹹食！！謝謝大廚\u003c3」；可改冷凍蔥抓餅 16 片＋蛋/起司/火腿，或快煮玉米濃湯通心粉", "meals": ["D3早"], "tag": "pending", "warn": "禁忌：翁上恩嚴禁超甜可可脆片"}, {"id": "u2", "name": "美乃滋", "qty": "估 100 g（1 小條）", "rawNote": "薯餅沾醬，表單未填克數", "meals": ["D2早"], "tag": "pending"}, {"id": "u3", "name": "紅酒醬（神秘配方）", "qty": "估 300 ml/g", "rawNote": "表單寫「神秘配方」，請確認負責調製與裝瓶者", "meals": ["D2晚"], "tag": "pending"}, {"id": "u4", "name": "松針 300 g（建議改氣泡水錠／粉）", "qty": "建議 16～20 錠", "rawNote": "表單有謝詩涵未解決留言「綠松針？？玻璃瓶？」；山區針葉林易誤採有毒紅豆杉且受採集規範限制", "meals": ["D2午"], "tag": "pending"}]}], "restrictions": [{"name": "張萃倫", "type": "avoid", "text": "不吃菇類、不吃辣", "impact": "目前 5 餐無菇；拉麵與打拋豬務必選無辣版", "id": "rs_1"}, {"name": "謝詩涵", "type": "avoid", "text": "不吃肉桂粉、不吃辣", "impact": "肉桂粉獨立分裝自取；拉麵與打拋豬無辣", "id": "rs_2"}, {"name": "翁上恩", "type": "avoid", "text": "嚴禁芋頭、超甜可可脆片", "impact": "D3 早餐建議更換鹹食（大胃王）", "id": "rs_3"}, {"name": "謝雋昇", "type": "avoid", "text": "不吃青椒", "impact": "D2 晚僅買紅黃甜椒，勿買青椒", "id": "rs_4"}, {"name": "沈芸瑋", "type": "avoid", "text": "不吃薑", "impact": "目前 5 餐皆未使用薑", "id": "rs_5"}, {"name": "賴永承", "type": "avoid", "text": "不吃苦瓜", "impact": "目前無苦瓜（大胃王）", "id": "rs_6"}, {"name": "吳亞靜", "type": "avoid", "text": "不吃桂圓", "impact": "已隨 D1 晚移出，本份採購無衝突", "id": "rs_7"}, {"name": "古靖", "type": "allergy", "text": "不知名原因急性過敏", "impact": "出發前先確認能否吃蝦、明太子、花枝漿與堅果", "id": "rs_8"}, {"name": "陳禾家", "type": "allergy", "text": "錐體外徑症候群／藥物過敏", "impact": "無飲食衝突，行前醫療資訊留存", "id": "rs_9"}], "coolers": [{"id": "cl_a", "title": "🧊 保冷袋 A（先開）", "layers": ["上層：培根・薯餅・起司・蛋液水壺（D2早）", "中層：去殼蝦仁・明太子・鮮奶油（D2午）", "底層：結冰水瓶 × 2"]}, {"id": "cl_b", "title": "🧊 保冷袋 B（後開）", "layers": ["上層：厚切牛排・火腿・布丁（D2晚）", "中層：冷凍打拋豬・花枝漿（D3午）", "底層：結冰水瓶 × 1～2"]}], "prep": [{"phase": "D-3", "title": "缺口確認 × 常溫採買與分裝", "subtitle": "出發前 3 天", "tasks": [{"id": "pr1", "text": "群組確認 4 項未定內容：D3 早餐鹹食方案、花枝漿確切克數（300g 或 480g）、紅酒醬誰調配、松針改無糖氣泡錠與裝飲容器。"}, {"id": "pr2", "text": "確認隊員古靖是否對蝦類、明太子、花枝漿或堅果過敏；與接手 D1 晚餐的隊員確認共用食材（洋蔥、蒜頭、玉米筍、甜椒、青蔥、乾燥飯、蛋、鹽、香油、黑糖）分開買或合買。"}, {"id": "pr3", "text": "採買常溫乾貨、罐頭、拉麵（剔除辣粉包）、保久乳、餅乾、果乾、調味料與耗材（加厚鋁箔 1 整卷、烘焙紙 1 卷、削皮刀）。"}, {"id": "pr4", "text": "所有調味粉／油類一次秤重分裝並貼標籤（例：D2晚_低粉 120g）。低筋麵粉 120g＋40g 提前過篩防結塊。"}, {"id": "pr5", "text": "盤點核心廚具：大鋁盆×3、平底鍋×2、瓦斯450g×3（確認滿罐重量）、蜘蛛爐×2（先試點火）、烤網×1、擋風板、濾水器。"}], "id": "ph_1"}, {"phase": "D-2", "title": "肉類海鮮採買 × 預烹冷凍", "subtitle": "出發前 2 天", "tasks": [{"id": "pr6", "text": "D3 午打拋豬預煮：豬絞肉 1,500g＋無辣打拋醬汁 500g＋番茄丁 400g 炒熟至 9 分熟，攤平快速冷卻（室溫勿超過 1.5 小時），擠出空氣分 2 袋送冷凍。"}, {"id": "pr7", "text": "D2 午蝦仁（建議去殼熟凍／急凍）平鋪裝入真空或雙層夾鏈袋冷凍成薄片硬塊，兼作保冷袋冷源。"}, {"id": "pr8", "text": "D2 晚厚切翼板牛排 2,800g 紙巾擦乾表面，每 2～3 片一袋擠出空氣平鋪冷凍。"}, {"id": "pr9", "text": "製作 3～4 瓶 600ml 結冰水瓶（裝 8 分滿送冷凍），出發當日夾層保冷，融化後還可飲用。"}, {"id": "pr10", "text": "若 D2 晚紅酒醬為自製，今晚熬好放涼裝密封寬口瓶冷藏並貼標。"}], "id": "ph_2"}, {"phase": "D-1", "title": "蔬果洗切 × 吐司蛋液 × 分餐裝袋", "subtitle": "出發前 1 天", "tasks": [{"id": "pr11", "text": "洋蔥 1,160g 去皮切好分 4 袋：D2午白醬 480g（細丁）、D2晚燉菜 300g（2cm塊）、D2晚濃湯 300g（細丁）、D3午 80g（細碎）。"}, {"id": "pr12", "text": "大蒜 240g 去皮分 3 袋：D2晚牛排 80g（薄片，亦可先炸蒜酥裝罐）、D2晚燉菜 80g（整瓣勿切末！）、D3午四季豆 80g（蒜末）。"}, {"id": "pr13", "text": "櫛瓜／節瓜 2,660g 洗淨擦乾：D2午 800g（半月形 0.5cm）、D2晚 960g（2.5～3cm 滾刀塊）；D3午 900g（3 根建議完整帶上山，現場用削皮刀刨片）。"}, {"id": "pr14", "text": "其餘蔬菜洗淨瀝乾（每袋墊折疊紙巾吸濕）：玉米筍 600g 斜切、紅黃甜椒 600g 切大塊、四季豆 1,200g 掐頭尾、豆干 450g 切絲、青蔥 50g 切蔥花。番茄 1,280g 獨立裝硬盒，營地再包鋁箔。蘋果 8 顆完整裝網袋防氧化。"}, {"id": "pr15", "text": "D2 早吐司 24 片去邊後用桿麵棍／水瓶壓扁，裝硬質保鮮盒防壓。黑麥麵包 1,600g 預切 2cm 厚片裝袋。"}, {"id": "pr16", "text": "D2 早雞蛋 660g（約 12～14 顆）山下打散，混入鮮奶油 200ml＋鹽 3g＋糖 10g 過篩，裝入寬口水壺冷藏（免帶蛋殼、現場倒淺盤即可沾）。"}, {"id": "pr17", "text": "用 5 個大提袋標註餐次（D2早～D3午），分別裝入常溫乾貨與調味袋，方便集合分背。"}], "id": "ph_3"}, {"phase": "D0", "title": "冷鏈打包 × 分隊背負出發", "subtitle": "出發當日", "tasks": [{"id": "pr18", "text": "保冷袋 A（D2早＋D2午，D2 清晨才開）：底層結冰水瓶 → D2午蝦仁、明太子、鮮奶油 → 上層放 D2早培根、薯餅、起司、預混蛋液水壺。"}, {"id": "pr19", "text": "保冷袋 B（D2晚＋D3午，D2 傍晚前盡量不開）：最底層結冰水瓶 → D3午冷凍打拋豬、花枝漿 → D2晚厚切牛排、火腿、布丁 → 外層包乾毛巾加強保冷。"}, {"id": "pr20", "text": "營地存放原則：抵達後將保冷袋置於帳篷外通風陰涼處並防動物翻找；切勿將食材袋直接泡入溪水降溫（水溫通常高於 4°C 且破袋會污染活水源）。"}], "id": "ph_4"}], "meals": [{"id": "d2b", "label": "D2 早", "name": "法式培根蛋吐司捲・薯餅・大冰奶", "time": "約 30～35 分鐘", "water": "約 4.5 L（估）", "weight": "4.32 kg（+美乃滋）", "layout": [{"slot": "爐1", "pot": "盆A → 鍋2", "task": "先煮 4.5L 奶茶基底離火保溫 → 立刻換上鍋2 煎薯餅", "id": "ly_d2b_1"}, {"slot": "爐2", "pot": "鍋1", "task": "全程專責煎培根吐司捲（接縫朝下）", "id": "ly_d2b_2"}, {"slot": "無火區", "pot": "盆B / 盆C", "task": "盆B 倒蛋奶液沾捲；盆C 暫存完成成品", "id": "ly_d2b_3"}], "ingredientsQuick": ["去邊白吐司 24片 (840g)", "培根 24片 (480g)", "蛋奶液 (蛋660g+鮮奶油200ml+鹽3g+糖10g)", "起司片 240g", "煉乳 200g", "冷凍薯餅 15~20片 (1,100g)", "美乃滋 估100g", "奶茶粉 500g", "黑糖 80g", "肉桂粉 10g (分開自取)"], "steps": [{"id": "c_d2b_1", "text": "【爐1＋盆A】過濾活水 4,500ml 燒滾，關火拌入奶茶粉 500g；先試甜度再酌量補黑糖 80g（冬季低溫建議先供熱／溫飲）。肉桂粉 10g 獨立擺放供隊員自取（謝詩涵不吃肉桂粉）。"}, {"id": "c_d2b_2", "text": "【組裝產線】找 1～2 位隊員協作：壓扁去邊吐司放半片起司捲起 → 外層斜纏 1 片培根 → 整捲沾預混蛋奶液（倒在盆B 作為淺沾盤）。"}, {"id": "c_d2b_3", "text": "【爐2＋鍋1】少油中火，吐司捲接縫朝下入鍋煎至培根收縮定型、蛋皮金黃；起鍋淋煉乳 200g。"}, {"id": "c_d2b_4", "text": "【爐1＋鍋2】奶茶離火蓋蓋後換上鍋2，利用逼出的培根油半煎炸冷凍薯餅（15～20 片），擠美乃滋享用。雙鍋並行避免前冷後熱。"}], "timers": [{"label": "奶茶悶泡", "sec": 300, "id": "tm_d2b_1"}, {"label": "吐司捲單面", "sec": 120, "id": "tm_d2b_2"}, {"label": "薯餅半煎炸", "sec": 180, "id": "tm_d2b_3"}], "tips": "若把培根包在吐司內部容易夾生且翻面散開，務必採「培根纏外層」。"}, {"id": "d2l", "label": "D2 午", "name": "天使紅蝦白醬明太子拉麵・蜂蜜檸檬飲", "time": "約 25～30 分鐘", "water": "9.0 L（煮麵4.5＋飲4.5）", "weight": "6.02 kg（不含松針）", "layout": [{"slot": "爐1", "pot": "盆A", "task": "燒 4.5L 水加鹽油分批煮不倒翁 Q 拉麵", "id": "ly_d2l_1"}, {"slot": "爐2", "pot": "盆B", "task": "炒洋蔥節瓜＋油麵糊白醬＋蝦仁＋明太子", "id": "ly_d2l_2"}, {"slot": "無火區", "pot": "盆C", "task": "過濾活水 4.5L 調蜂蜜檸檬氣泡飲", "id": "ly_d2l_3"}], "ingredientsQuick": ["不倒翁 Q 拉麵 1,500g (無辣版)", "天使紅蝦/去殼蝦仁 1,000g", "明太子 300g", "動物性鮮奶油 400ml", "保久乳 800ml", "無鹽奶油 80g + 低粉 40g", "洋蔥 480g", "節瓜 800g", "煮麵水鹽 30g + 橄欖油 20ml", "白醬鹽 8g + 黑胡椒 8g", "蜂蜜 100g + 檸檬 300g + 糖 150g + 氣泡錠"], "steps": [{"id": "c_d2l_1", "text": "【冷飲｜盆C】取活水過濾（或提前煮沸放涼）4,500ml，擠入檸檬 300g、蜂蜜 100g、糖 150g 與氣泡水錠／粉沖調（取代野生松針，避免誤採紅豆杉）。"}, {"id": "c_d2l_2", "text": "【煮麵｜爐1＋盆A】燒滾 4,500ml 水，加入鹽 30g 與橄欖油 20ml，分批煮熟不倒翁 Q 拉麵 1,500g（確認已剔除辣粉包），撈起拌少許油防黏。"}, {"id": "c_d2l_3", "text": "【白醬｜爐2＋盆B】拆袋先檢查蝦仁氣味與彈性（若有氨水味或黏滑立即棄置），擦乾水分。小火融化無鹽奶油 80g，炒香洋蔥 480g 與節瓜 800g → 下過篩低粉 40g 炒 1 分鐘至無粉感。"}, {"id": "c_d2l_4", "text": "【收汁拌勻】分次沖入常溫保久乳 800ml 快速攪拌防結塊 → 轉小火倒鮮奶油 400ml 與蝦仁煮 2～3 分鐘至熟透 → 加入拉麵拌勻。"}, {"id": "c_d2l_5", "text": "【關火下明太子】務必先關火再拌入明太子 300g（避免魚卵持續加熱變硬結塊），最後以鹽 8g、黑胡椒 8g 微調鹹度。"}], "timers": [{"label": "拉麵滾煮", "sec": 240, "id": "tm_d2l_1"}, {"label": "蝦仁入鍋", "sec": 180, "id": "tm_d2l_2"}], "tips": "表單有謝詩涵未解決留言「綠松針？？玻璃瓶？」；建議改用塑膠水瓶／保冷壺與氣泡錠，免背玻璃瓶與採集風險。"}, {"id": "d2d", "label": "D2 晚", "name": "厚切翼板牛排・黑麵包・巧達濃湯・燉菜・焦糖蘋果派", "time": "約 50～60 分鐘", "water": "2.4 L（濃湯修正）", "weight": "14.98 kg（+紅酒醬）", "layout": [{"slot": "營火＋烤網", "pot": "烤網×1", "task": "外圍熱炭灰悶燉菜 → 接續悶蘋果派；網邊烘黑麵包", "id": "ly_d2d_1"}, {"slot": "爐1", "pot": "盆A → 鍋2", "task": "先煮 4L 巧達濃湯離火保溫 → 換上鍋2 烙黑麵包／支援煎牛排", "id": "ly_d2d_2"}, {"slot": "爐2", "pot": "鍋1", "task": "大火煎厚切翼板牛排 2.8kg", "id": "ly_d2d_3"}, {"slot": "無火區", "pot": "盆B / 盆C", "task": "盆B 備料／裝燉菜；盆C 靜置牛排切片", "id": "ly_d2d_4"}], "ingredientsQuick": ["厚切翼板牛排 2,800g + 蒜片80g + 香草各10g", "牛排奶油100g + 鹽25g + 黑胡椒15g + 紅酒醬", "黑麥麵包 1,600g + 奶油100g", "燉菜：番茄1,280g / 節瓜960g / 玉米筍600g / 甜椒600g / 洋蔥300g / 整瓣大蒜80g", "燉菜調味：橄欖油 80ml (原20ml) + 鹽8g + 黑胡椒10g", "濃湯：玉米粒500g / 火腿300g / 洋蔥300g / 保久乳1,600ml / 水2,400ml", "濃湯修正：奶油120g + 低粉120g + 康寶湯粉50g (原300g) + 黑胡椒8g", "蘋果派：蘋果8顆(2,000g) / 黑糖200g / 果乾200g / 餅乾500g / 奶油100g / 布丁300g"], "steps": [{"id": "c_d2d_1", "text": "【營火前置｜生火建立熱炭灰床】普羅旺斯燉菜分裝 4～5 大包（番茄、節瓜、玉米筍、紅黃甜椒、洋蔥、整瓣大蒜，淋橄欖油 80ml、鹽 8g、黑胡椒 10g）。內層先鋪烘焙紙（防番茄酸蝕鋁箔），外包 2 層加厚鋁箔反折封緊，置於火堆外圍熱炭灰／烤網悶 15～20 分鐘（中途翻面一次，勿丟入明火中心）。"}, {"id": "c_d2d_2", "text": "【濃湯防結塊｜爐1＋盆A】小火融化奶油 120g（油粉比 1:1），炒香洋蔥 300g 與火腿丁 300g → 下過篩低粉 120g 炒 1～2 分鐘至糊狀 → 分次沖入常溫水 2,400ml 攪勻 → 下玉米粒 500g（連罐頭汁）煮滾微稠。"}, {"id": "c_d2d_3", "text": "【濃湯收尾】轉最小火倒入保久乳 1,600ml＋康寶湯粉 50g（勿一次倒 300g！）＋黑胡椒 8g，貼鍋底持續攪拌至微冒小泡即關火離火蓋蓋保溫（試味再決定是否補鹽；原黑糖 50g 建議省略）。"}, {"id": "c_d2d_4", "text": "【牛排｜爐2＋鍋1】牛排退冰後紙巾徹底擦乾、抹鹽 25g 與黑胡椒 15g，鍋1 燒熱分批大火煎每面 1.5～2 分鐘；轉小火放入奶油 100g、蒜片 80g 與迷迭香／羅勒／綜合香草淋油增香。離火放入盆C 靜置 5～8 分鐘再切片，淋紅酒醬。"}, {"id": "c_d2d_5", "text": "【黑麵包｜爐1＋鍋2 或 烤網】濃湯離火後爐1 換上鍋2，黑麥麵包 1,600g 塗奶油 100g 乾烙 1 分鐘微酥（亦可利用烤網邊緣烘熱）。"}, {"id": "c_d2d_6", "text": "【甜點｜營火鋁箔焦糖蘋果派】燉菜出鍋後，蘋果 8 顆現場削皮挖核切片，拌黑糖 200g、果乾 200g、奶油 100g；內層同樣先墊烘焙紙再包雙層鋁箔，置於炭灰旁悶 15～20 分鐘至軟嫩，起鍋鋪壓碎餅乾 500g 與布丁 300g。"}], "timers": [{"label": "鋁箔燉菜悶烤", "sec": 1080, "id": "tm_d2d_1"}, {"label": "牛排單面大火", "sec": 105, "id": "tm_d2d_2"}, {"label": "牛排靜置鎖汁", "sec": 360, "id": "tm_d2d_3"}, {"label": "焦糖蘋果悶烤", "sec": 1080, "id": "tm_d2d_4"}], "tips": "只有 2 顆蜘蛛爐：務必先完成濃湯並離火蓋鍋，再把爐1 轉給鍋2 煎烙麵包或協助第二批牛排，避免出餐拖超過 1 小時。"}, {"id": "d3b", "label": "D3 早", "name": "待定案（原表寫巧克力彩虹脆片）", "time": "目標 20 分鐘內", "water": "依定案調整", "weight": "待補", "layout": [{"slot": "爐1", "pot": "鍋1 / 盆A", "task": "建議改為雙鍋乾烙蔥抓餅夾蛋起司", "id": "ly_d3b_1"}, {"slot": "爐2", "pot": "鍋2 / 盆B", "task": "同步煎蛋餅／或煮熱鹹湯飲品", "id": "ly_d3b_2"}], "ingredientsQuick": ["原表：巧克力彩虹脆片（未填克數）", "備註需求：早上想吃鹹食！！謝謝大廚\u003c3", "禁忌衝突：翁上恩嚴禁超甜可可脆片", "建議備案A：冷凍蔥抓餅16片＋蛋12顆＋火腿＋起司", "建議備案B：快煮通心粉/剩餘乾燥飯＋玉米粒＋蛋花熱鹹粥"], "steps": [{"id": "c_d3b_1", "text": "【確認事項】表單仍為巧克力彩虹脆片，與隊員鹹食備註及翁上恩禁忌衝突；請出發前拍板更換為鹹食。"}, {"id": "c_d3b_2", "text": "【推薦備案 A（最省瓦斯與水）】用鍋1＋鍋2 雙平底鍋乾烙冷凍蔥抓餅 16 片，夾入煎蛋、起司或火腿片，鍋具以紙巾擦淨即可收營。"}, {"id": "c_d3b_3", "text": "【推薦備案 B（暖胃一鍋到底）】用盆A 以熱水煮熟快煮通心粉或乾燥飯，加玉米粒、蛋花與高湯粉成熱鹹湯／粥（約 15 分鐘）。"}], "timers": [{"label": "蔥抓餅雙面", "sec": 180, "id": "tm_d3b_1"}], "tips": "D3 早若選擇需大量煮水的方案，請特別留意前一日瓦斯 450g × 3 的剩餘重量。"}, {"id": "d3l", "label": "D3 午", "name": "乾燥飯・打拋豬・四季豆炒豆干絲・味噌海鮮櫛瓜捲", "time": "約 25～30 分鐘", "water": "2.2 L（飯2.0＋肉0.2）", "weight": "7.31 kg", "layout": [{"slot": "爐1", "pot": "盆A → 鍋2", "task": "先煮乾燥飯 1,600g 蓋鍋保溫 → 換上鍋2 煎櫛瓜捲", "id": "ly_d3l_1"}, {"slot": "爐2", "pot": "鍋1 → 盆B", "task": "先炒四季豆豆干絲 → 換上盆B 加水覆熱打拋豬", "id": "ly_d3l_2"}, {"slot": "無火區", "pot": "盆C", "task": "盛裝成品與收斂下山垃圾／餐具", "id": "ly_d3l_3"}], "ingredientsQuick": ["乾燥飯 1,600g + 水 2,000ml + 香油 15~20ml", "打拋豬：預炒冷凍豬絞肉1,500g + 醬汁500g + 番茄400g + 水200ml", "四季豆 1,200g + 豆干 450g + 蒜末80g + 胡椒鹽10g + 香油50ml", "櫛瓜捲：櫛瓜3根(900g) + 花枝漿300g(待確認) + 奶油150g + 味噌1大匙 + 黑胡椒1/2小匙 + 洋蔥80g + 青蔥50g"], "steps": [{"id": "c_d3l_1", "text": "【飯｜爐1＋盆A】燒滾 2,000ml 水沖泡／悶煮乾燥飯 1,600g（中途攪拌受熱較均勻），起鍋拌入香油 15～20ml，蓋鍋移離爐火保溫。"}, {"id": "c_d3l_2", "text": "【四季豆豆干｜爐2＋鍋1】爆香蒜末 80g，大火下四季豆 1,200g 與豆干絲 450g（沿鍋邊淋少許水加速豆莢軟熟），起鍋撒胡椒鹽 10g 與香油 50ml。"}, {"id": "c_d3l_3", "text": "【櫛瓜捲｜爐1＋鍋2】用削皮刀將 3 根櫛瓜刨成長薄片（避免太薄易破），抹上拌好味噌 1 大匙、蔥花 50g、洋蔥碎 80g、黑胡椒 1/2 小匙的花枝漿 300g 後捲起。鍋2 融化奶油 150g（分批加）中小火煎至兩面金黃熟透。"}, {"id": "c_d3l_4", "text": "【打拋豬｜爐2 接續＋盆B】盆B 倒入退冰後的預炒打拋豬，加 200ml 水覆熱並微收汁即可上桌。"}, {"id": "c_d3l_5", "text": "【無痕山林收尾】沾油鋁箔、烘焙紙、包裝袋與廚餘全數裝入雙層厚夾鏈袋背下山；營火殘燼務必大量潑水攪拌降溫至手觸不燙。"}], "timers": [{"label": "乾燥飯悶熟", "sec": 600, "id": "tm_d3l_1"}, {"label": "櫛瓜捲單面煎", "sec": 150, "id": "tm_d3l_2"}], "tips": "若現場時間緊迫或瓦斯偏緊，可直接將花枝漿拌櫛瓜絲煎成「海鮮櫛瓜煎餅」，翻面更快且省瓦斯。"}], "gear": {"core": [{"id": "g1", "name": "大鋁盆 × 3", "alias": "盆A / 盆B / 盆C", "role": "盆A 主食與煮水／濃湯；盆B 白醬／覆熱打拋豬／沾蛋液；盆C 冷飲／切菜／牛排靜置緩衝。", "note": "比原表 4 個少 1 個，已改為接力使用＋盆C 無火分工。"}, {"id": "g2", "name": "平底鍋 × 2", "alias": "鍋1 / 鍋2", "role": "解決 D2 早（吐司捲＋薯餅）、D2 晚（牛排＋黑麵包）、D3 午（四季豆＋櫛瓜捲）煎台塞車。", "note": "比原表 1 支多 1 支，非常實用的配置。"}, {"id": "g3", "name": "瓦斯 450g × 3", "alias": "罐1 / 罐2 / 罐3（共 1,350 g）", "role": "估算煮水 18.1L 約需 330～425 g，煎炒燉煮＋D3早估約 330～645 g，合計約 660～1,070 g（一般餘裕約 280～690 g）。", "note": "冬季低溫易結霜降壓，建議兩罐輪流使用；若強風低溫或 D3 早需大量煮水，建議再備 1 罐 230g 較安心。"}, {"id": "g4", "name": "蜘蛛爐 × 2", "alias": "爐1 / 爐2", "role": "雙爐頭全行程主力火力；上方「烹煮」分頁所有流程已全部依 2 爐重新編排。", "note": "務必搭配擋風板並出發前測試點火功能。"}, {"id": "g5", "name": "烤網 × 1", "alias": "營火／炭灰區", "role": "D2 晚穩定架放鋁箔普羅旺斯燉菜與焦糖蘋果派，並可於網邊烘熱黑麥麵包。", "note": "架於炭火外圍避開明火直燒；切勿用潮濕溪石疊灶，防高溫爆裂。"}], "mustAdd": [{"id": "a1", "name": "削皮刀 × 1", "note": "表單特別註明「削皮刀一隻！！」（D2晚削蘋果＋D3午刨櫛瓜片）"}, {"id": "a2", "name": "濾水器 × 1～2", "note": "活水源需先過濾再煮沸或調冷飲"}, {"id": "a3", "name": "加厚鋁箔紙 × 1 整卷（20μm+）", "note": "D2晚燉菜 4～5 大包＋焦糖蘋果派用"}, {"id": "a4", "name": "烘焙紙 × 1 整卷", "note": "番茄與蘋果含酸，內層必墊烘焙紙防鋁箔腐蝕沾黏"}, {"id": "a5", "name": "軟式保冷袋 × 2＋結冰水瓶 3～4 瓶", "note": "袋A 放 D2早午、袋B 放 D2晚 D3午（勿泡溪水）"}, {"id": "a6", "name": "擋風板 × 2", "note": "冬季有風時可減少約 20%～30% 瓦斯耗損"}, {"id": "a7", "name": "湯勺、鍋鏟、長柄烤肉夾 × 2", "note": "夾子建議生熟／營火鋁箔分開"}, {"id": "a8", "name": "防火耐熱手套 × 1 雙", "note": "拿取高溫鋁箔包與烤網必備"}, {"id": "a9", "name": "打火機／電子點火器＋引火種", "note": "備用點火器裝防水夾鏈袋"}, {"id": "a10", "name": "廚房紙巾 × 2 卷＋矽膠刮刀", "note": "擦乾肉品防油爆；洗鍋前先刮擦油脂減少洗劑"}, {"id": "a11", "name": "雙層厚廚餘夾鏈袋／垃圾袋", "note": "沾油鋁箔與垃圾全數背下山"}, {"id": "a12", "name": "菜瓜布＋小瓶友善環境洗碗精", "note": "遠離活水源清洗避免污染溪流"}, {"id": "a13", "name": "輕量砧板＋折疊小刀", "note": "D2晚切靜置牛排與處理蘋果"}], "matrix": [{"meal": "D2 早", "b1": "盆A 奶茶 → 換鍋2 煎薯餅", "b2": "鍋1 煎培根吐司捲", "fire": "—", "buf": "盆B 蛋液／盆C 成品", "id": "mx_1"}, {"meal": "D2 午", "b1": "盆A 煮拉麵", "b2": "盆B 白醬＋蝦仁", "fire": "—", "buf": "盆C 檸檬氣泡飲", "id": "mx_2"}, {"meal": "D2 晚", "b1": "盆A 濃湯 → 換鍋2 黑麵包", "b2": "鍋1 煎厚切牛排", "fire": "烤網：燉菜→蘋果派", "buf": "盆B 備料／盆C 靜置牛排", "id": "mx_3"}, {"meal": "D3 午", "b1": "盆A 乾燥飯 → 換鍋2 櫛瓜捲", "b2": "鍋1 四季豆→盆B 打拋豬", "fire": "—", "buf": "盆C 盛裝成品", "id": "mx_4"}]}}</script>
+<script id="app-initial-checks-json" type="application/json">{}</script>
+
+<script>
+/* ---------- CONSTANTS & STATE ---------- */
+const DATA_KEY = "xmas_camping_data_v2";
+const STATE_KEY = "xmas_camping_state_v2";
+
+function cloneObj(o) {
+  return JSON.parse(JSON.stringify(o));
+}
+
+function uid(prefix) {
+  return prefix + "_" + Date.now().toString(36) + "_" + Math.random().toString(36).slice(2, 6);
+}
+
+function escapeHtml(s) {
+  return String(s == null ? "" : s).replace(/[&<>"']/g, function(c) {
+    return ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c];
+  });
+}
+
+function safeJsonForScript(obj) {
+  return JSON.stringify(obj).replace(/</g, "\\u003c").replace(/>/g, "\\u003e").replace(/&/g, "\\u0026");
+}
+
+const INITIAL_DATA = JSON.parse(document.getElementById("app-data-json").textContent);
+const INITIAL_CHECKS = JSON.parse(document.getElementById("app-initial-checks-json").textContent || "{}");
+const INITIAL_DATA_STR = JSON.stringify(INITIAL_DATA);
+
+let APP_DATA = cloneObj(INITIAL_DATA);
+let state = {
+  checked: cloneObj(INITIAL_CHECKS),
+  collapsed: {},
+  shopFilter: "全部",
+  activeMenuMeal: "d2b",
+  onlyUnboughtInMenu: false,
+  activeCookMeal: "d2b",
+  theme: "light",
+  viewMode: "phone",
+  editing: false,
+  lastSavedAt: null
+};
+
+// Load saved state & edited data
+try {
+  const savedState = JSON.parse(localStorage.getItem(STATE_KEY) || "null");
+  if (savedState && typeof savedState === "object") {
+    state = Object.assign({}, state, savedState);
+    if (!state.checked || typeof state.checked !== "object") state.checked = {};
+    if (!state.collapsed || typeof state.collapsed !== "object") state.collapsed = {};
+  }
+} catch (e) {}
+
+try {
+  const savedData = JSON.parse(localStorage.getItem(DATA_KEY) || "null");
+  if (savedData && typeof savedData === "object" && Array.isArray(savedData.shopping) && Array.isArray(savedData.menus)) {
+    APP_DATA = savedData;
+  }
+} catch (e) {}
+
+function isDataDirty() {
+  return JSON.stringify(APP_DATA) !== INITIAL_DATA_STR;
+}
+
+function saveState() {
+  try { localStorage.setItem(STATE_KEY, JSON.stringify(state)); } catch (e) {}
+}
+
+function saveData(silent) {
+  state.lastSavedAt = new Date().toLocaleString("zh-TW", { hour12: false });
+  try {
+    localStorage.setItem(DATA_KEY, JSON.stringify(APP_DATA));
+    localStorage.setItem(STATE_KEY, JSON.stringify(state));
+  } catch (e) {
+    showToast("儲存失敗（瀏覽器空間不足或為無痕模式）");
+    return false;
+  }
+  updateDirtyUI();
+  if (!silent) showToast("已儲存至本機瀏覽器 ✓");
+  return true;
+}
+
+function updateDirtyUI() {
+  const dirty = isDataDirty();
+  document.getElementById("dirtyBanner").classList.toggle("show", dirty);
+  const st = document.getElementById("saveStatusText");
+  if (st) {
+    if (dirty) {
+      st.innerHTML = "🟡 目前有本機修改（最後儲存：" + escapeHtml(state.lastSavedAt || "剛剛") + "）。僅此裝置看得到，若要分享新版請使用下方「下載更新後的 index.html」。";
+    } else {
+      st.textContent = "🟢 目前與此 HTML 檔案原始內容一致（勾選進度仍會自動存在本機）。";
+    }
+  }
+}
+
+function showToast(msg) {
+  const t = document.getElementById("toast");
+  t.textContent = msg;
+  t.classList.add("show");
+  clearTimeout(window._toastTimer);
+  window._toastTimer = setTimeout(function() { t.classList.remove("show"); }, 2200);
+}
+
+/* ---------- DATA HELPERS ---------- */
+function getShopIndex() {
+  const map = {};
+  APP_DATA.shopping.forEach(function(cat) {
+    cat.items.forEach(function(it) {
+      map[it.id] = { item: it, category: cat.category };
+    });
+  });
+  return map;
+}
+
+function getShopUsageCount() {
+  const count = {};
+  APP_DATA.menus.forEach(function(mg) {
+    mg.dishes.forEach(function(d) {
+      d.items.forEach(function(it) {
+        if (it.shopId) count[it.shopId] = (count[it.shopId] || 0) + 1;
+      });
+    });
+  });
+  return count;
+}
+
+function getMealById(id) {
+  return APP_DATA.meals.find(function(m) { return m.id === id; });
+}
+
+function ensureMenuForMeal(mealId) {
+  let mg = APP_DATA.menus.find(function(x) { return x.mealId === mealId; });
+  if (!mg) {
+    mg = { mealId: mealId, dishes: [] };
+    APP_DATA.menus.push(mg);
+  }
+  return mg;
+}
+
+function getAllShopStats() {
+  let total = 0, done = 0;
+  APP_DATA.shopping.forEach(function(cat) {
+    cat.items.forEach(function(it) {
+      total++;
+      if (state.checked[it.id]) done++;
+    });
+  });
+  return { total: total, done: done };
+}
+
+/* ---------- HEADER / THEME / MODE ---------- */
+function applyTheme() {
+  document.documentElement.setAttribute("data-theme", state.theme);
+  document.getElementById("btnTheme").textContent = state.theme === "dark" ? "☀️" : "🌙";
+}
+
+function toggleTheme() {
+  state.theme = state.theme === "dark" ? "light" : "dark";
+  saveState();
+  applyTheme();
+}
+
+function setViewMode(mode) {
+  state.viewMode = mode;
+  document.body.classList.toggle("mode-phone", mode === "phone");
+  document.body.classList.toggle("mode-desktop", mode === "desktop");
+  document.getElementById("btnModePhone").classList.toggle("active", mode === "phone");
+  document.getElementById("btnModeDesktop").classList.toggle("active", mode === "desktop");
+  saveState();
+}
+
+function applyEditMode() {
+  document.body.classList.toggle("editing-mode", !!state.editing);
+  const btn = document.getElementById("btnEditMode");
+  btn.classList.toggle("active", !!state.editing);
+  btn.textContent = state.editing ? "✓ 完成編輯" : "✏️ 編輯模式";
+}
+
+function toggleEditMode() {
+  state.editing = !state.editing;
+  saveState();
+  applyEditMode();
+  showToast(state.editing ? "已開啟編輯模式（點擊 ✎ 修改）" : "已關閉編輯模式");
+}
+
+function renderHeaderAndKpi() {
+  document.getElementById("headerTitle").textContent = APP_DATA.meta.title || "聖誕甲奔 · 野營執行手冊";
+  document.getElementById("headerSubtitle").textContent = APP_DATA.meta.subtitle || "";
+  document.getElementById("kpiMeals").textContent = APP_DATA.meals.length + " 餐";
+  const ss = getAllShopStats();
+  document.getElementById("kpiShop").textContent = ss.done + "/" + ss.total;
+  document.getElementById("kpiWater").textContent = (APP_DATA.meta.waterL != null ? APP_DATA.meta.waterL : 18.1) + " L";
+  document.getElementById("kpiGas").textContent = APP_DATA.meta.gasLabel || "450g×3";
+}
+
+function switchTab(tab) {
+  document.querySelectorAll(".tab-panel").forEach(function(p) { p.classList.remove("active"); });
+  document.getElementById("tab-" + tab).classList.add("active");
+  document.querySelectorAll(".nav-btn").forEach(function(b) {
+    b.classList.toggle("active", b.dataset.tab === tab);
+  });
+  const main = document.getElementById("appMain");
+  if (main) main.scrollTop = 0;
+  window.scrollTo({ top: 0, behavior: "instant" });
+}
+
+function renderAll() {
+  renderHeaderAndKpi();
+  renderMenuMealTabs();
+  renderMenus();
+  renderShopFilters();
+  renderShopping();
+  renderCoolers();
+  renderPrep();
+  renderCookMealTabs();
+  renderCooking();
+  renderGear();
+  updateDirtyUI();
+}
+
+function toggleCheck(id) {
+  state.checked[id] = !state.checked[id];
+  saveState();
+  renderHeaderAndKpi();
+  renderMenus();
+  renderShopping();
+  renderPrep();
+  renderCooking();
+  renderGear();
+}
+
+function toggleCollapse(key) {
+  state.collapsed[key] = !state.collapsed[key];
+  saveState();
+  renderMenus();
+  renderShopping();
+  renderPrep();
+}
+
+function resetGroup(group) {
+  let label = "勾選項目";
+  const ids = [];
+  if (group === "shop") {
+    label = "採購清單";
+    APP_DATA.shopping.forEach(function(c) { c.items.forEach(function(i) { ids.push(i.id); }); });
+  } else if (group === "prep") {
+    label = "事前準備";
+    APP_DATA.prep.forEach(function(p) { p.tasks.forEach(function(t) { ids.push(t.id); }); });
+  } else if (group === "gear") {
+    label = "廚具與公裝";
+    APP_DATA.gear.core.forEach(function(g) { ids.push(g.id); });
+    APP_DATA.gear.mustAdd.forEach(function(a) { ids.push(a.id); });
+  }
+  if (!confirm("確定要清除「" + label + "」的所有勾選紀錄？")) return;
+  ids.forEach(function(id) { delete state.checked[id]; });
+  saveState();
+  renderAll();
+  showToast("已重設" + label);
+}
+
+/* ---------- TAB 1: MEAL MENUS ---------- */
+function renderMenuMealTabs() {
+  const chips = APP_DATA.meals.map(function(m) {
+    return `<button class="chip ${state.activeMenuMeal === m.id ? 'active' : ''}" data-menu-meal="${escapeHtml(m.id)}" type="button">${escapeHtml(m.label)}</button>`;
+  });
+  chips.push(`<button class="chip ${state.activeMenuMeal === 'all' ? 'active' : ''}" data-menu-meal="all" type="button">全部餐次</button>`);
+  document.getElementById("menuMealTabs").innerHTML = chips.join("");
+}
+
+function renderMenus() {
+  const shopMap = getShopIndex();
+  const usageCount = getShopUsageCount();
+  const activeId = state.activeMenuMeal;
+  const targetMeals = activeId === "all"
+    ? APP_DATA.meals
+    : [getMealById(activeId) || APP_DATA.meals[0]].filter(Boolean);
+
+  // Calculate progress for current view (unique linked shopping items)
+  const viewShopIds = new Set();
+  targetMeals.forEach(function(meal) {
+    const mg = ensureMenuForMeal(meal.id);
+    mg.dishes.forEach(function(d) {
+      d.items.forEach(function(it) {
+        if (it.shopId && shopMap[it.shopId]) viewShopIds.add(it.shopId);
+      });
+    });
+  });
+  let progTotal = viewShopIds.size;
+  let progDone = 0;
+  viewShopIds.forEach(function(sid) { if (state.checked[sid]) progDone++; });
+
+  document.getElementById("menuProgLabel").textContent = (activeId === "all" ? "全部 5 餐" : (targetMeals[0] ? targetMeals[0].label : "")) + " 食材已買進度";
+  document.getElementById("menuProgText").textContent = progDone + " / " + progTotal;
+  document.getElementById("menuProgBar").style.width = progTotal ? (progDone / progTotal * 100).toFixed(1) + "%" : "0%";
+  const onlyBtn = document.getElementById("btnMenuOnlyUnbought");
+  onlyBtn.classList.toggle("primary", !!state.onlyUnboughtInMenu);
+  onlyBtn.textContent = state.onlyUnboughtInMenu ? "✓ 只看未買" : "只看未買";
+
+  let html = "";
+  targetMeals.forEach(function(meal) {
+    const mg = ensureMenuForMeal(meal.id);
+    // Per-meal stats
+    const mShopIds = new Set();
+    mg.dishes.forEach(function(d) {
+      d.items.forEach(function(it) { if (it.shopId && shopMap[it.shopId]) mShopIds.add(it.shopId); });
+    });
+    let mDone = 0;
+    mShopIds.forEach(function(sid) { if (state.checked[sid]) mDone++; });
+
+    html += `<div class="meal-divider">
+      <div style="min-width:0;">
+        <h3>${escapeHtml(meal.label)}｜${escapeHtml(meal.name)}</h3>
+        <div class="md-sub">💧 ${escapeHtml(meal.water || "—")} ・ ⚖️ ${escapeHtml(meal.weight || "—")} ・ 已買 ${mDone}/${mShopIds.size} 項</div>
+      </div>
+      <div style="display:flex; gap:4px; flex-shrink:0;">
+        <button class="mini-edit-btn edit-only" data-action="edit-meal-meta" data-meal="${escapeHtml(meal.id)}" type="button">✎</button>
+        <button class="mini-edit-btn accent edit-only" data-action="add-dish" data-meal="${escapeHtml(meal.id)}" type="button">＋菜色</button>
+      </div>
+    </div>`;
+
+    if (!mg.dishes.length) {
+      html += `<div class="empty-state">本餐目前尚無菜色，開啟右上「編輯模式」即可新增菜色。</div>`;
+    }
+
+    mg.dishes.forEach(function(dish) {
+      const visibleItems = dish.items.filter(function(it) {
+        if (!state.onlyUnboughtInMenu) return true;
+        const chkKey = (it.shopId && shopMap[it.shopId]) ? it.shopId : it.id;
+        return !state.checked[chkKey];
+      });
+      if (state.onlyUnboughtInMenu && !visibleItems.length && !state.editing) {
+        return;
+      }
+
+      const dTotal = dish.items.length;
+      const dDone = dish.items.filter(function(it) {
+        const chkKey = (it.shopId && shopMap[it.shopId]) ? it.shopId : it.id;
+        return !!state.checked[chkKey];
+      }).length;
+      const colKey = "dish_" + dish.id;
+      const isCol = !!state.collapsed[colKey];
+
+      const tagBadge = dish.tag === "fire" ? `<span class="badge fire">營火鋁箔</span>`
+        : dish.tag === "adjust" ? `<span class="badge adjust">建議修正</span>`
+        : dish.tag === "pending" ? `<span class="badge pending">待確認</span>`
+        : dish.tag === "warn" ? `<span class="badge warn">禁忌留意</span>` : "";
+
+      html += `<div class="card">
+        <div class="card-head" data-collapse="${escapeHtml(colKey)}">
+          <span class="card-head-left">${escapeHtml(dish.name)} ${tagBadge}</span>
+          <span class="card-head-right">
+            <span class="count ${dTotal && dDone === dTotal ? 'done' : ''}">${dDone}/${dTotal} ${isCol ? '▸' : '▾'}</span>
+            <button class="mini-edit-btn edit-only" data-action="edit-dish" data-meal="${escapeHtml(meal.id)}" data-dish="${escapeHtml(dish.id)}" type="button">✎</button>
+          </span>
+        </div>
+        <div class="card-body ${isCol ? 'collapsed' : ''}">
+          ${dish.note ? `<div class="dish-note">${escapeHtml(dish.note)}</div>` : ""}
+          ${visibleItems.map(function(it) {
+            const linked = it.shopId ? shopMap[it.shopId] : null;
+            const chkKey = linked ? linked.item.id : it.id;
+            const chk = !!state.checked[chkKey];
+            const uses = linked ? (usageCount[linked.item.id] || 1) : 1;
+            const badges = [];
+            if (linked) {
+              if (uses > 1) {
+                badges.push(`<span class="badge shared">共用・總買 ${escapeHtml(linked.item.qty)}</span>`);
+              } else {
+                badges.push(`<span class="badge meal">已連動採購表</span>`);
+              }
+              if (linked.item.tag === "cold") badges.push(`<span class="badge cold">需保冷</span>`);
+              if (linked.item.tag === "adjust") badges.push(`<span class="badge adjust">建議修正</span>`);
+              if (linked.item.tag === "pending") badges.push(`<span class="badge pending">待確認</span>`);
+              if (linked.item.warn) badges.push(`<span class="badge warn">⚠ ${escapeHtml(linked.item.warn)}</span>`);
+            } else {
+              badges.push(`<span class="badge">獨立項</span>`);
+            }
+            return `<label class="item-row ${chk ? 'checked' : ''}">
+              <input type="checkbox" class="chk" data-check="${escapeHtml(chkKey)}" ${chk ? 'checked' : ''}>
+              <div class="item-content">
+                <div class="item-top">
+                  <span class="item-name">${escapeHtml(it.name)}</span>
+                  <span class="item-qty">${escapeHtml(it.amt || (linked ? linked.item.qty : ""))}</span>
+                </div>
+                ${it.note ? `<div class="item-note">${escapeHtml(it.note)}</div>` : ""}
+                <div class="badges">${badges.join("")}</div>
+              </div>
+              <button class="mini-edit-btn edit-only" data-action="edit-dish-item" data-meal="${escapeHtml(meal.id)}" data-dish="${escapeHtml(dish.id)}" data-item="${escapeHtml(it.id)}" type="button">✎</button>
+            </label>`;
+          }).join("")}
+        </div>
+        <div class="dish-foot-edit edit-only-block">
+          <button class="action-btn sm accent" style="width:100%;" data-action="add-dish-item" data-meal="${escapeHtml(meal.id)}" data-dish="${escapeHtml(dish.id)}" type="button">＋ 新增食材到此道菜</button>
+        </div>
+      </div>`;
+    });
+
+    html += `<button class="add-bar-btn edit-only-block" data-action="add-dish" data-meal="${escapeHtml(meal.id)}" type="button">＋ 新增菜色到 ${escapeHtml(meal.label)}</button>`;
+  });
+
+  if (state.onlyUnboughtInMenu && progTotal > 0 && progDone === progTotal && !state.editing) {
+    html += `<div class="empty-state">🎉 這個範圍的食材已全部採買完成！取消「只看未買」即可查看完整菜單。</div>`;
+  }
+
+  document.getElementById("menuContent").innerHTML = html;
+}
+
+/* ---------- TAB 2: SHOPPING ---------- */
+function getShopFilters() {
+  const mealLabels = APP_DATA.meals.map(function(m) { return m.label.replace(/\s+/g, ""); });
+  return ["全部", "未買", "已買", "待確認", "建議修正"].concat(mealLabels);
+}
+
+function renderShopFilters() {
+  const filters = getShopFilters();
+  if (filters.indexOf(state.shopFilter) === -1) state.shopFilter = "全部";
+  document.getElementById("shopFilters").innerHTML = filters.map(function(f) {
+    return `<button class="chip ${state.shopFilter === f ? 'active' : ''}" data-shop-filter="${escapeHtml(f)}" type="button">${escapeHtml(f)}</button>`;
+  }).join("");
+}
+
+function renderShopping() {
+  const q = (document.getElementById("shopSearch").value || "").trim().toLowerCase();
+  const filter = state.shopFilter;
+  const mealLabels = APP_DATA.meals.map(function(m) { return m.label.replace(/\s+/g, ""); });
+  let totalAll = 0, doneAll = 0;
+  let html = "";
+
+  APP_DATA.shopping.forEach(function(cat, ci) {
+    totalAll += cat.items.length;
+    cat.items.forEach(function(it) { if (state.checked[it.id]) doneAll++; });
+
+    const matched = cat.items.filter(function(it) {
+      const isDone = !!state.checked[it.id];
+      if (filter === "未買" && isDone) return false;
+      if (filter === "已買" && !isDone) return false;
+      if (filter === "待確認" && it.tag !== "pending") return false;
+      if (filter === "建議修正" && it.tag !== "adjust") return false;
+      if (mealLabels.indexOf(filter) !== -1 && (it.meals || []).indexOf(filter) === -1) return false;
+      if (q) {
+        const hay = [it.name, it.qty, it.rawNote || "", it.warn || "", cat.category].concat(it.meals || []).join(" ").toLowerCase();
+        if (hay.indexOf(q) === -1) return false;
+      }
+      return true;
+    });
+
+    if (!matched.length) return;
+    const catDone = matched.filter(function(i) { return !!state.checked[i.id]; }).length;
+    const colKey = "shop_" + ci;
+    const isCol = !q && !!state.collapsed[colKey];
+
+    html += `<div class="card">
+      <div class="card-head" data-collapse="${escapeHtml(colKey)}">
+        <span class="card-head-left">${escapeHtml(cat.icon || "📦")} ${escapeHtml(cat.category)}</span>
+        <span class="card-head-right">
+          <span class="count ${matched.length && catDone === matched.length ? 'done' : ''}">${catDone}/${matched.length} ${isCol ? '▸' : '▾'}</span>
+        </span>
+      </div>
+      <div class="card-body ${isCol ? 'collapsed' : ''}">
+        ${matched.map(function(it) {
+          const chk = !!state.checked[it.id];
+          const badges = (it.meals || []).map(function(m) {
+            return `<span class="badge meal">${escapeHtml(m)}</span>`;
+          });
+          if (it.tag === "cold") badges.push(`<span class="badge cold">需保冷</span>`);
+          if (it.tag === "adjust") badges.push(`<span class="badge adjust">建議修正</span>`);
+          if (it.tag === "pending") badges.push(`<span class="badge pending">待確認</span>`);
+          if (it.warn) badges.push(`<span class="badge warn">⚠ ${escapeHtml(it.warn)}</span>`);
+          return `<label class="item-row ${chk ? 'checked' : ''}">
+            <input type="checkbox" class="chk" data-check="${escapeHtml(it.id)}" ${chk ? 'checked' : ''}>
+            <div class="item-content">
+              <div class="item-top">
+                <span class="item-name">${escapeHtml(it.name)}</span>
+                <span class="item-qty">${escapeHtml(it.qty)}</span>
+              </div>
+              ${it.rawNote ? `<div class="item-note">${escapeHtml(it.rawNote)}</div>` : ""}
+              <div class="badges">${badges.join("")}</div>
+            </div>
+            <button class="mini-edit-btn edit-only" data-action="edit-shop" data-cat="${ci}" data-item="${escapeHtml(it.id)}" type="button">✎</button>
+          </label>`;
+        }).join("")}
+      </div>
+    </div>`;
+  });
+
+  document.getElementById("shopProgText").textContent = doneAll + " / " + totalAll;
+  document.getElementById("shopProgBar").style.width = totalAll ? (doneAll / totalAll * 100).toFixed(1) + "%" : "0%";
+  document.getElementById("shoppingList").innerHTML = html || `<div class="empty-state">找不到符合條件的食材，試試清除關鍵字或切換篩選。</div>`;
+}
+
+function copyUncheckedShopping() {
+  const lines = ["【" + (APP_DATA.meta.title || "野營採購清單") + " · 未買食材】"];
+  let count = 0;
+  APP_DATA.shopping.forEach(function(cat) {
+    const unchecked = cat.items.filter(function(it) { return !state.checked[it.id]; });
+    if (!unchecked.length) return;
+    lines.push("\n■ " + cat.category);
+    unchecked.forEach(function(it) {
+      lines.push("☐ " + it.name + " " + it.qty);
+      count++;
+    });
+  });
+  if (count === 0) {
+    showToast("全部都勾選買齊囉！");
+    return;
+  }
+  copyText(lines.join("\n"), "已複製 " + count + " 項未買食材");
+}
+
+function copyText(text, successMsg) {
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(function() {
+      showToast(successMsg);
+    }).catch(function() { fallbackCopy(text, successMsg); });
+  } else {
+    fallbackCopy(text, successMsg);
+  }
+}
+
+function fallbackCopy(text, successMsg) {
+  const ta = document.createElement("textarea");
+  ta.value = text;
+  ta.style.position = "fixed";
+  ta.style.opacity = "0";
+  document.body.appendChild(ta);
+  ta.select();
+  try { document.execCommand("copy"); showToast(successMsg); } catch (e) { showToast("複製失敗，請手動選取"); }
+  ta.remove();
+}
+
+/* ---------- TAB 3: PREP ---------- */
+function renderCoolers() {
+  document.getElementById("coolerGrid").innerHTML = (APP_DATA.coolers || []).map(function(cl) {
+    return `<div class="cooler-card">
+      <div class="cooler-card-head">
+        <h4>${escapeHtml(cl.title)}</h4>
+        <button class="mini-edit-btn edit-only" data-action="edit-cooler" data-id="${escapeHtml(cl.id)}" type="button">✎</button>
+      </div>
+      ${cl.layers.map(function(l) { return `<div class="cooler-layer">${escapeHtml(l)}</div>`; }).join("")}
+    </div>`;
+  }).join("");
+}
+
+function renderPrep() {
+  let total = 0, done = 0;
+  const html = APP_DATA.prep.map(function(p, idx) {
+    total += p.tasks.length;
+    const pDone = p.tasks.filter(function(t) { return !!state.checked[t.id]; }).length;
+    done += pDone;
+    const colKey = "prep_" + idx;
+    const isCol = !!state.collapsed[colKey];
+    return `<div class="card">
+      <div class="card-head" data-collapse="${escapeHtml(colKey)}">
+        <span class="card-head-left"><span class="phase-pill">${escapeHtml(p.phase)}</span>${escapeHtml(p.title)}</span>
+        <span class="card-head-right">
+          <span class="count ${p.tasks.length && pDone === p.tasks.length ? 'done' : ''}">${pDone}/${p.tasks.length} ${isCol ? '▸' : '▾'}</span>
+          <button class="mini-edit-btn accent edit-only" data-action="add-prep" data-phase="${idx}" type="button">＋</button>
+        </span>
+      </div>
+      <div class="card-body ${isCol ? 'collapsed' : ''}">
+        ${p.tasks.map(function(t) {
+          const chk = !!state.checked[t.id];
+          return `<label class="item-row ${chk ? 'checked' : ''}">
+            <input type="checkbox" class="chk" data-check="${escapeHtml(t.id)}" ${chk ? 'checked' : ''}>
+            <div class="item-content">
+              <div class="item-name" style="font-weight:500; font-size:13.5px; line-height:1.5;">${escapeHtml(t.text)}</div>
+            </div>
+            <button class="mini-edit-btn edit-only" data-action="edit-prep" data-phase="${idx}" data-task="${escapeHtml(t.id)}" type="button">✎</button>
+          </label>`;
+        }).join("")}
+      </div>
+    </div>`;
+  }).join("");
+
+  document.getElementById("prepProgText").textContent = done + " / " + total;
+  document.getElementById("prepProgBar").style.width = total ? (done / total * 100).toFixed(1) + "%" : "0%";
+  document.getElementById("prepList").innerHTML = html;
+}
+
+/* ---------- TAB 4: COOKING ---------- */
+function renderCookMealTabs() {
+  document.getElementById("cookMealTabs").innerHTML = APP_DATA.meals.map(function(m) {
+    return `<button class="chip ${state.activeCookMeal === m.id ? 'active' : ''}" data-cook-meal="${escapeHtml(m.id)}" type="button">${escapeHtml(m.label)}</button>`;
+  }).join("");
+}
+
+function renderCooking() {
+  const m = getMealById(state.activeCookMeal) || APP_DATA.meals[0];
+  if (!m) return;
+
+  const layoutHtml = (m.layout || []).map(function(l) {
+    const isFire = (l.slot || "").indexOf("營火") !== -1;
+    return `<div class="burner-box ${isFire ? 'fire' : ''}">
+      <div class="burner-box-main">
+        <span class="burner-tag">${escapeHtml(l.slot)}｜${escapeHtml(l.pot)}</span>
+        <span>${escapeHtml(l.task)}</span>
+      </div>
+      <button class="mini-edit-btn edit-only" data-action="edit-burner" data-meal="${escapeHtml(m.id)}" data-id="${escapeHtml(l.id)}" type="button">✎</button>
+    </div>`;
+  }).join("");
+
+  const timersHtml = (m.timers || []).map(function(tm) {
+    const mins = Math.round(tm.sec / 60 * 10) / 10;
+    return `<span style="display:inline-flex; align-items:center; gap:3px;">
+      <button class="timer-btn" data-timer-label="${escapeHtml(tm.label)}" data-timer-sec="${tm.sec}" type="button">⏱ ${escapeHtml(tm.label)}（${mins} 分）</button>
+      <button class="mini-edit-btn edit-only" data-action="edit-timer" data-meal="${escapeHtml(m.id)}" data-id="${escapeHtml(tm.id)}" type="button">✎</button>
+    </span>`;
+  }).join("");
+
+  const doneCount = m.steps.filter(function(s) { return !!state.checked[s.id]; }).length;
+
+  // Quick preview of dishes from Menu (linked checkboxes!)
+  const mg = ensureMenuForMeal(m.id);
+  const shopMap = getShopIndex();
+  const quickTotal = new Set();
+  let quickDoneSet = new Set();
+  mg.dishes.forEach(function(d) {
+    d.items.forEach(function(it) {
+      const k = (it.shopId && shopMap[it.shopId]) ? it.shopId : it.id;
+      quickTotal.add(k);
+      if (state.checked[k]) quickDoneSet.add(k);
+    });
+  });
+
+  document.getElementById("cookingContent").innerHTML = `
+    <div class="meal-hero">
+      <div class="meal-hero-head">
+        <h3>${escapeHtml(m.label)}｜${escapeHtml(m.name)}</h3>
+        <button class="mini-edit-btn edit-only" data-action="edit-meal-meta" data-meal="${escapeHtml(m.id)}" type="button">✎ 編輯</button>
+      </div>
+      <div class="meta-pills">
+        <span class="meta-pill">⏳ ${escapeHtml(m.time)}</span>
+        <span class="meta-pill">💧 ${escapeHtml(m.water)}</span>
+        <span class="meta-pill">⚖️ ${escapeHtml(m.weight)}</span>
+        <span class="meta-pill" style="background:var(--primary-soft); color:var(--primary);">🛒 食材 ${quickDoneSet.size}/${quickTotal.size}</span>
+      </div>
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
+        <span style="font-size:12px; font-weight:800; color:var(--muted);">爐具／鍋具即時分工</span>
+        <button class="mini-edit-btn accent edit-only" data-action="add-burner" data-meal="${escapeHtml(m.id)}" type="button">＋新增分工</button>
+      </div>
+      <div class="burner-grid">${layoutHtml}</div>
+      <div class="timer-row">
+        ${timersHtml}
+        <button class="mini-edit-btn accent edit-only" data-action="add-timer" data-meal="${escapeHtml(m.id)}" type="button">＋新增計時</button>
+      </div>
+      <div style="margin-top:9px;">
+        <button class="action-btn sm" data-goto-menu="${escapeHtml(m.id)}" type="button">🍽️ 切換到「${escapeHtml(m.label)}」菜單勾選食材</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <span class="card-head-left">👨‍🍳 分步烹調流程</span>
+        <span class="card-head-right">
+          <span class="count ${m.steps.length && doneCount === m.steps.length ? 'done' : ''}">${doneCount}/${m.steps.length}</span>
+          <button class="mini-edit-btn accent edit-only" data-action="add-step" data-meal="${escapeHtml(m.id)}" type="button">＋步驟</button>
+        </span>
+      </div>
+      <div class="card-body">
+        ${m.steps.map(function(s, idx) {
+          const chk = !!state.checked[s.id];
+          return `<label class="item-row ${chk ? 'checked' : ''}">
+            <input type="checkbox" class="chk" data-check="${escapeHtml(s.id)}" ${chk ? 'checked' : ''}>
+            <div class="item-content">
+              <div class="item-name" style="font-weight:500; font-size:13.5px; line-height:1.55;">
+                <strong style="color:var(--primary);">${idx + 1}.</strong> ${escapeHtml(s.text)}
+              </div>
+            </div>
+            <button class="mini-edit-btn edit-only" data-action="edit-step" data-meal="${escapeHtml(m.id)}" data-step="${escapeHtml(s.id)}" type="button">✎</button>
+          </label>`;
+        }).join("")}
+      </div>
+    </div>
+
+    ${m.tips ? `<div class="callout ${m.id === 'd3b' ? 'danger' : 'warn'}">💡 <strong>提醒：</strong>${escapeHtml(m.tips)}</div>` : ""}
+  `;
+}
+
+/* ---------- TAB 5: GEAR ---------- */
+function renderGear() {
+  const core = APP_DATA.gear.core;
+  const add = APP_DATA.gear.mustAdd;
+  const total = core.length + add.length;
+  const done = core.concat(add).filter(function(x) { return !!state.checked[x.id]; }).length;
+
+  document.getElementById("gearProgText").textContent = done + " / " + total;
+  document.getElementById("gearProgBar").style.width = total ? (done / total * 100).toFixed(1) + "%" : "0%";
+  document.getElementById("coreGearCount").textContent = core.filter(function(x) { return !!state.checked[x.id]; }).length + "/" + core.length + " 項";
+  document.getElementById("addGearCount").textContent = add.filter(function(x) { return !!state.checked[x.id]; }).length + "/" + add.length + " 項";
+
+  document.getElementById("coreGearList").innerHTML = core.map(function(g) {
+    const chk = !!state.checked[g.id];
+    return `<label class="item-row ${chk ? 'checked' : ''}">
+      <input type="checkbox" class="chk" data-check="${escapeHtml(g.id)}" ${chk ? 'checked' : ''}>
+      <div class="item-content">
+        <div class="item-top">
+          <span class="item-name">${escapeHtml(g.name)}</span>
+          ${g.alias ? `<span class="badge meal">${escapeHtml(g.alias)}</span>` : ""}
+        </div>
+        ${g.role ? `<div class="item-note">${escapeHtml(g.role)}</div>` : ""}
+        ${g.note ? `<div class="item-note" style="color:var(--accent); margin-top:2px;">→ ${escapeHtml(g.note)}</div>` : ""}
+      </div>
+      <button class="mini-edit-btn edit-only" data-action="edit-core-gear" data-id="${escapeHtml(g.id)}" type="button">✎</button>
+    </label>`;
+  }).join("");
+
+  document.getElementById("addGearList").innerHTML = add.map(function(a) {
+    const chk = !!state.checked[a.id];
+    return `<label class="item-row ${chk ? 'checked' : ''}">
+      <input type="checkbox" class="chk" data-check="${escapeHtml(a.id)}" ${chk ? 'checked' : ''}>
+      <div class="item-content">
+        <div class="item-name">${escapeHtml(a.name)}</div>
+        ${a.note ? `<div class="item-note">${escapeHtml(a.note)}</div>` : ""}
+      </div>
+      <button class="mini-edit-btn edit-only" data-action="edit-extra-gear" data-id="${escapeHtml(a.id)}" type="button">✎</button>
+    </label>`;
+  }).join("");
+
+  const head = `<tr><th>餐次</th><th>爐 1</th><th>爐 2</th><th>營火/烤網</th><th>緩衝盆</th><th class="edit-only" style="display:none;">改</th></tr>`;
+  const rows = APP_DATA.gear.matrix.map(function(r) {
+    return `<tr>
+      <td><strong>${escapeHtml(r.meal)}</strong></td>
+      <td>${escapeHtml(r.b1)}</td>
+      <td>${escapeHtml(r.b2)}</td>
+      <td>${escapeHtml(r.fire)}</td>
+      <td>${escapeHtml(r.buf)}</td>
+      <td class="edit-only" style="display:none;"><button class="mini-edit-btn" data-action="edit-matrix" data-id="${escapeHtml(r.id)}" type="button">✎</button></td>
+    </tr>`;
+  }).join("");
+  document.getElementById("gearMatrix").innerHTML = head + rows;
+}
+
+/* ---------- RESTRICTIONS MODAL ---------- */
+function renderRestrictions() {
+  document.getElementById("restModalTitle").textContent = "⚠️ 隊員飲食禁忌與過敏速查（" + APP_DATA.restrictions.length + " 人）";
+  document.getElementById("restModalBody").innerHTML = APP_DATA.restrictions.map(function(r) {
+    return `<div class="rest-item ${escapeHtml(r.type)}">
+      <div class="rest-top">
+        <span>${escapeHtml(r.name)}</span>
+        <span style="display:inline-flex; align-items:center; gap:6px;">
+          <span style="color:${r.type === 'allergy' ? 'var(--danger)' : 'var(--warn)'}; font-size:12px;">${escapeHtml(r.text)}</span>
+          <button class="mini-edit-btn edit-only" data-action="edit-rest" data-id="${escapeHtml(r.id)}" type="button">✎</button>
+        </span>
+      </div>
+      <div class="rest-impact">${escapeHtml(r.impact)}</div>
+    </div>`;
+  }).join("") || `<div class="empty-state">尚未建立紀錄</div>`;
+}
+
+function openRestrictionsModal() {
+  renderRestrictions();
+  document.getElementById("restModal").classList.add("open");
+}
+
+function closeRestrictionsModal() {
+  document.getElementById("restModal").classList.remove("open");
+}
+
+/* ---------- SAVE / EXPORT / BACKUP MODAL ---------- */
+function openSaveModal() {
+  updateDirtyUI();
+  document.getElementById("saveModal").classList.add("open");
+}
+
+function closeSaveModal() {
+  document.getElementById("saveModal").classList.remove("open");
+}
+
+function buildUpdatedHtmlString(includeChecks) {
+  const clone = document.documentElement.cloneNode(true);
+  clone.setAttribute("data-theme", "light");
+  const body = clone.querySelector("body");
+  body.classList.remove("editing-mode", "mode-desktop");
+  body.classList.add("mode-phone");
+
+  // Clear dynamic containers so exported file starts clean & lightweight
+  const clearIds = [
+    "menuMealTabs", "menuContent", "shopFilters", "shoppingList",
+    "coolerGrid", "prepList", "cookMealTabs", "cookingContent",
+    "coreGearList", "addGearList", "gearMatrix", "restModalBody", "editorBody"
+  ];
+  clearIds.forEach(function(id) {
+    const el = clone.querySelector("#" + id);
+    if (el) el.innerHTML = "";
+  });
+
+  const searchEl = clone.querySelector("#shopSearch");
+  if (searchEl) searchEl.setAttribute("value", "");
+
+  // Close any open modals / toasts / timers
+  clone.querySelectorAll(".modal-backdrop").forEach(function(m) { m.classList.remove("open"); });
+  const ft = clone.querySelector("#floatingTimer"); if (ft) ft.classList.remove("show");
+  const tst = clone.querySelector("#toast"); if (tst) tst.classList.remove("show");
+  const db = clone.querySelector("#dirtyBanner"); if (db) db.classList.remove("show");
+
+  // Reset tab active classes to Tab 1 (menus)
+  clone.querySelectorAll(".tab-panel").forEach(function(p) { p.classList.remove("active"); });
+  const tm = clone.querySelector("#tab-menus"); if (tm) tm.classList.add("active");
+  clone.querySelectorAll(".nav-btn").forEach(function(b) {
+    b.classList.toggle("active", b.getAttribute("data-tab") === "menus");
+  });
+
+  // Inject current edited APP_DATA safely
+  const dataScript = clone.querySelector("#app-data-json");
+  dataScript.textContent = safeJsonForScript(APP_DATA);
+
+  // Inject checks only if requested
+  const checksScript = clone.querySelector("#app-initial-checks-json");
+  checksScript.textContent = includeChecks ? safeJsonForScript(state.checked) : "{}";
+
+  // Keep header text matched
+  const ht = clone.querySelector("#headerTitle");
+  if (ht) ht.textContent = APP_DATA.meta.title || "聖誕甲奔 · 野營執行手冊";
+  const hs = clone.querySelector("#headerSubtitle");
+  if (hs) hs.textContent = APP_DATA.meta.subtitle || "";
+
+  return "<!DOCTYPE html>\n" + clone.outerHTML;
+}
+
+function downloadBlob(content, filename, mime) {
+  const blob = new Blob([content], { type: mime });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = filename;
+  document.body.appendChild(a);
+  a.click();
+  setTimeout(function() {
+    a.remove();
+    URL.revokeObjectURL(url);
+  }, 800);
+}
+
+function handleDownloadHtml() {
+  const includeChecks = document.getElementById("chkExportWithChecks").checked;
+  const htmlOut = buildUpdatedHtmlString(includeChecks);
+  downloadBlob(htmlOut, "index.html", "text/html;charset=utf-8");
+  showToast("已下載更新後的 index.html ✓");
+}
+
+function handleExportJson() {
+  const payload = { exportedAt: new Date().toISOString(), data: APP_DATA, checked: state.checked };
+  downloadBlob(JSON.stringify(payload, null, 2), "christmas_camping_backup.json", "application/json;charset=utf-8");
+  showToast("已下載 JSON 備份 ✓");
+}
+
+function handleCopyJson() {
+  const payload = { exportedAt: new Date().toISOString(), data: APP_DATA, checked: state.checked };
+  copyText(JSON.stringify(payload, null, 2), "已複製 JSON 備份");
+}
+
+function handleImportJson(file) {
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = function() {
+    try {
+      const parsed = JSON.parse(String(reader.result || ""));
+      const newData = parsed.data ? parsed.data : parsed;
+      if (!newData || !Array.isArray(newData.shopping) || !Array.isArray(newData.meals)) {
+        showToast("JSON 格式不符，無法匯入");
+        return;
+      }
+      if (!Array.isArray(newData.menus)) {
+        newData.menus = cloneObj(INITIAL_DATA.menus);
+      }
+      APP_DATA = newData;
+      if (parsed.checked && typeof parsed.checked === "object") {
+        if (confirm("備份檔內含勾選紀錄，是否一併覆蓋目前的打勾狀態？")) {
+          state.checked = parsed.checked;
+        }
+      }
+      saveData(true);
+      renderAll();
+      closeSaveModal();
+      showToast("已成功匯入備份 ✓");
+    } catch (e) {
+      showToast("JSON 解析失敗，請確認檔案正確");
+    }
+  };
+  reader.readAsText(file, "utf-8");
+}
+
+function handleResetData() {
+  if (!confirm("確定要放棄所有本機修改，還原成此 HTML 檔案原本的內容？")) return;
+  APP_DATA = cloneObj(INITIAL_DATA);
+  try { localStorage.removeItem(DATA_KEY); } catch (e) {}
+  updateDirtyUI();
+  renderAll();
+  closeSaveModal();
+  showToast("已還原為檔案原始內容");
+}
+
+/* ---------- UNIVERSAL EDITOR MODAL ---------- */
+let currentEditorSave = null;
+let currentEditorDelete = null;
+
+function openEditor(opts) {
+  document.getElementById("editorTitle").textContent = opts.title || "編輯";
+  document.getElementById("editorBody").innerHTML = opts.html || "";
+  const delBtn = document.getElementById("btnEditorDelete");
+  if (opts.onDelete) {
+    delBtn.style.display = "inline-flex";
+    delBtn.textContent = opts.deleteText || "刪除";
+    currentEditorDelete = opts.onDelete;
+  } else {
+    delBtn.style.display = "none";
+    currentEditorDelete = null;
+  }
+  currentEditorSave = opts.onSave || null;
+  document.getElementById("editorModal").classList.add("open");
+  if (opts.afterOpen) opts.afterOpen();
+}
+
+function closeEditor() {
+  document.getElementById("editorModal").classList.remove("open");
+  currentEditorSave = null;
+  currentEditorDelete = null;
+}
+
+function val(id) {
+  const el = document.getElementById(id);
+  return el ? el.value.trim() : "";
+}
+
+function openMetaEditor() {
+  openEditor({
+    title: "編輯手冊基本資訊",
+    html: `
+      <div class="form-group">
+        <label class="form-label">手冊標題</label>
+        <input class="form-input" id="f_title" value="${escapeHtml(APP_DATA.meta.title || "")}">
+      </div>
+      <div class="form-group">
+        <label class="form-label">副標題說明</label>
+        <input class="form-input" id="f_sub" value="${escapeHtml(APP_DATA.meta.subtitle || "")}">
+      </div>
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+        <div class="form-group">
+          <label class="form-label">活水需煮 (L)</label>
+          <input class="form-input" id="f_water" value="${escapeHtml(APP_DATA.meta.waterL != null ? APP_DATA.meta.waterL : 18.1)}">
+        </div>
+        <div class="form-group">
+          <label class="form-label">瓦斯標籤</label>
+          <input class="form-input" id="f_gas" value="${escapeHtml(APP_DATA.meta.gasLabel || "450g×3")}">
+        </div>
+      </div>
+    `,
+    onSave: function() {
+      APP_DATA.meta.title = val("f_title") || "聖誕甲奔 · 野營執行手冊";
+      APP_DATA.meta.subtitle = val("f_sub");
+      APP_DATA.meta.waterL = val("f_water") || "0";
+      APP_DATA.meta.gasLabel = val("f_gas") || "450g×3";
+      saveData();
+      renderHeaderAndKpi();
+      closeEditor();
+    }
+  });
+}
+
+function openMealMetaEditor(mealId) {
+  const meal = getMealById(mealId);
+  if (!meal) return;
+  openEditor({
+    title: "編輯餐次資訊（" + meal.label + "）",
+    html: `
+      <div class="form-group">
+        <label class="form-label">餐次標籤（如 D2 晚）</label>
+        <input class="form-input" id="f_label" value="${escapeHtml(meal.label)}">
+      </div>
+      <div class="form-group">
+        <label class="form-label">餐次名稱</label>
+        <input class="form-input" id="f_name" value="${escapeHtml(meal.name)}">
+      </div>
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+        <div class="form-group">
+          <label class="form-label">預估耗時</label>
+          <input class="form-input" id="f_time" value="${escapeHtml(meal.time)}">
+        </div>
+        <div class="form-group">
+          <label class="form-label">需水量</label>
+          <input class="form-input" id="f_water" value="${escapeHtml(meal.water)}">
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">預估食材重</label>
+        <input class="form-input" id="f_weight" value="${escapeHtml(meal.weight)}">
+      </div>
+      <div class="form-group">
+        <label class="form-label">本餐重點提醒</label>
+        <textarea class="form-textarea" id="f_tips">${escapeHtml(meal.tips || "")}</textarea>
+      </div>
+    `,
+    onSave: function() {
+      const oldTag = meal.label.replace(/\s+/g, "");
+      const newLabel = val("f_label") || meal.label;
+      const newTag = newLabel.replace(/\s+/g, "");
+      meal.label = newLabel;
+      meal.name = val("f_name") || meal.name;
+      meal.time = val("f_time");
+      meal.water = val("f_water");
+      meal.weight = val("f_weight");
+      meal.tips = val("f_tips");
+      if (oldTag !== newTag) {
+        APP_DATA.shopping.forEach(function(c) {
+          c.items.forEach(function(it) {
+            if (Array.isArray(it.meals)) {
+              it.meals = it.meals.map(function(ml) { return ml === oldTag ? newTag : ml; });
+            }
+          });
+        });
+      }
+      saveData();
+      renderAll();
+      closeEditor();
+    }
+  });
+}
+
+function openDishEditor(mealId, dishId) {
+  const mg = ensureMenuForMeal(mealId);
+  const dish = dishId ? mg.dishes.find(function(d) { return d.id === dishId; }) : null;
+  const tagVal = dish ? (dish.tag || "") : "";
+  openEditor({
+    title: dish ? "編輯菜色" : "新增菜色",
+    html: `
+      <div class="form-group">
+        <label class="form-label">菜色名稱</label>
+        <input class="form-input" id="f_dname" placeholder="例：蒜炒高麗菜" value="${escapeHtml(dish ? dish.name : "")}">
+      </div>
+      <div class="form-group">
+        <label class="form-label">標籤</label>
+        <select class="form-select" id="f_dtag">
+          <option value="" ${tagVal === "" ? "selected" : ""}>無</option>
+          <option value="fire" ${tagVal === "fire" ? "selected" : ""}>營火鋁箔</option>
+          <option value="adjust" ${tagVal === "adjust" ? "selected" : ""}>建議修正</option>
+          <option value="pending" ${tagVal === "pending" ? "selected" : ""}>待確認</option>
+          <option value="warn" ${tagVal === "warn" ? "selected" : ""}>禁忌留意</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label class="form-label">備註／烹調簡介</label>
+        <textarea class="form-textarea" id="f_dnote">${escapeHtml(dish ? (dish.note || "") : "")}</textarea>
+      </div>
+    `,
+    onSave: function() {
+      const name = val("f_dname");
+      if (!name) { showToast("請填寫菜色名稱"); return; }
+      if (dish) {
+        dish.name = name;
+        dish.tag = val("f_dtag");
+        dish.note = val("f_dnote");
+      } else {
+        mg.dishes.push({ id: uid("dm"), name: name, tag: val("f_dtag"), note: val("f_dnote"), items: [] });
+      }
+      saveData();
+      renderMenus();
+      closeEditor();
+    },
+    onDelete: dish ? function() {
+      if (!confirm("確定刪除菜色「" + dish.name + "」？（採購清單上的主食材不會被刪掉）")) return;
+      mg.dishes = mg.dishes.filter(function(d) { return d.id !== dish.id; });
+      saveData();
+      renderAll();
+      closeEditor();
+    } : null
+  });
+}
+
+function openDishItemEditor(mealId, dishId, itemId) {
+  const meal = getMealById(mealId);
+  const mg = ensureMenuForMeal(mealId);
+  const dish = mg.dishes.find(function(d) { return d.id === dishId; });
+  if (!dish) return;
+  const item = itemId ? dish.items.find(function(i) { return i.id === itemId; }) : null;
+
+  const shopOptions = [];
+  APP_DATA.shopping.forEach(function(cat) {
+    cat.items.forEach(function(si) {
+      const sel = item && item.shopId === si.id ? "selected" : "";
+      shopOptions.push(`<option value="${escapeHtml(si.id)}" ${sel}>[${escapeHtml(cat.category)}] ${escapeHtml(si.name)}（總買 ${escapeHtml(si.qty)}）</option>`);
+    });
+  });
+
+  const catOptions = APP_DATA.shopping.map(function(cat, idx) {
+    return `<option value="${idx}">${escapeHtml(cat.icon || "")} ${escapeHtml(cat.category)}</option>`;
+  }).join("");
+
+  const curShopVal = item ? (item.shopId || "__none__") : "__new__";
+
+  openEditor({
+    title: item ? "編輯本餐食材" : "新增食材到此道菜",
+    html: `
+      <div class="form-group">
+        <label class="form-label">連結到採購清單</label>
+        <select class="form-select" id="f_shopLink">
+          <option value="__new__" ${curShopVal === "__new__" ? "selected" : ""}>＋ 同時新增到採購清單（自動連動打勾）</option>
+          <option value="__none__" ${curShopVal === "__none__" ? "selected" : ""}>（不連動採購清單）</option>
+          ${shopOptions.join("")}
+        </select>
+        <div class="form-hint">選擇既有食材可讓「菜單」與「採購」的打勾狀態即時同步。</div>
+      </div>
+      <div class="form-group" id="newShopCatWrap" style="display:${curShopVal === "__new__" ? "block" : "none"};">
+        <label class="form-label">新食材要放進哪個採購分類</label>
+        <select class="form-select" id="f_newShopCat">${catOptions}</select>
+      </div>
+      <div class="form-group">
+        <label class="form-label">食材名稱</label>
+        <input class="form-input" id="f_iname" placeholder="例：去骨雞腿肉" value="${escapeHtml(item ? item.name : "")}">
+      </div>
+      <div class="form-group">
+        <label class="form-label">本道菜用量</label>
+        <input class="form-input" id="f_iamt" placeholder="例：500 g 或 2 顆" value="${escapeHtml(item ? item.amt : "")}">
+      </div>
+      <div class="form-group">
+        <label class="form-label">備註</label>
+        <input class="form-input" id="f_inote" placeholder="例：切丁、不加辣" value="${escapeHtml(item ? (item.note || "") : "")}">
+      </div>
+    `,
+    afterOpen: function() {
+      const sel = document.getElementById("f_shopLink");
+      const wrap = document.getElementById("newShopCatWrap");
+      const nameInput = document.getElementById("f_iname");
+      sel.addEventListener("change", function() {
+        wrap.style.display = sel.value === "__new__" ? "block" : "none";
+        if (sel.value !== "__new__" && sel.value !== "__none__" && !nameInput.value.trim()) {
+          const found = getShopIndex()[sel.value];
+          if (found) nameInput.value = found.item.name;
+        }
+      });
+    },
+    onSave: function() {
+      const name = val("f_iname");
+      const amt = val("f_iamt");
+      const note = val("f_inote");
+      if (!name) { showToast("請填寫食材名稱"); return; }
+      const linkVal = val("f_shopLink");
+      let finalShopId = "";
+
+      if (linkVal === "__new__") {
+        const catIdx = parseInt(val("f_newShopCat"), 10) || 0;
+        const newId = uid("sh");
+        const mealTag = meal ? meal.label.replace(/\s+/g, "") : "";
+        APP_DATA.shopping[catIdx].items.push({
+          id: newId,
+          name: name,
+          qty: amt || "1 份",
+          rawNote: note,
+          meals: mealTag ? [mealTag] : [],
+          tag: ""
+        });
+        finalShopId = newId;
+      } else if (linkVal !== "__none__") {
+        finalShopId = linkVal;
+        const found = getShopIndex()[finalShopId];
+        if (found && meal) {
+          const mealTag = meal.label.replace(/\s+/g, "");
+          if (!Array.isArray(found.item.meals)) found.item.meals = [];
+          if (found.item.meals.indexOf(mealTag) === -1) found.item.meals.push(mealTag);
+        }
+      }
+
+      if (item) {
+        item.shopId = finalShopId;
+        item.name = name;
+        item.amt = amt;
+        item.note = note;
+      } else {
+        dish.items.push({ id: uid("mi"), shopId: finalShopId, name: name, amt: amt, note: note });
+      }
+      saveData();
+      renderAll();
+      closeEditor();
+    },
+    onDelete: item ? function() {
+      if (!confirm("確定從這道菜移除「" + item.name + "」？（採購清單的主食材仍保留）")) return;
+      dish.items = dish.items.filter(function(i) { return i.id !== item.id; });
+      saveData();
+      renderAll();
+      closeEditor();
+    } : null
+  });
+}
+
+function openShoppingEditor(catIdx, itemId) {
+  const existingCat = (catIdx != null && APP_DATA.shopping[catIdx]) ? APP_DATA.shopping[catIdx] : null;
+  const item = (existingCat && itemId) ? existingCat.items.find(function(i) { return i.id === itemId; }) : null;
+  const curCatIdx = existingCat ? catIdx : 0;
+  const curMeals = item && Array.isArray(item.meals) ? item.meals : [];
+
+  const catOptions = APP_DATA.shopping.map(function(c, i) {
+    return `<option value="${i}" ${i === curCatIdx ? "selected" : ""}>${escapeHtml(c.icon || "")} ${escapeHtml(c.category)}</option>`;
+  }).join("");
+
+  const mealChks = APP_DATA.meals.map(function(m) {
+    const tag = m.label.replace(/\s+/g, "");
+    const chk = curMeals.indexOf(tag) !== -1 ? "checked" : "";
+    return `<label class="meal-chk-pill"><input type="checkbox" name="f_smeals" value="${escapeHtml(tag)}" ${chk}>${escapeHtml(tag)}</label>`;
+  }).join("");
+
+  const tVal = item ? (item.tag || "") : "";
+
+  openEditor({
+    title: item ? "編輯採購食材" : "新增採購食材",
+    html: `
+      <div class="form-group">
+        <label class="form-label">分類</label>
+        <select class="form-select" id="f_scat">${catOptions}</select>
+      </div>
+      <div class="form-group">
+        <label class="form-label">食材名稱</label>
+        <input class="form-input" id="f_sname" value="${escapeHtml(item ? item.name : "")}">
+      </div>
+      <div class="form-group">
+        <label class="form-label">總採購數量</label>
+        <input class="form-input" id="f_sqty" placeholder="例：1,000 g 或 2 罐" value="${escapeHtml(item ? item.qty : "")}">
+      </div>
+      <div class="form-group">
+        <label class="form-label">備註</label>
+        <textarea class="form-textarea" id="f_snote">${escapeHtml(item ? (item.rawNote || "") : "")}</textarea>
+      </div>
+      <div class="form-group">
+        <label class="form-label">使用餐次</label>
+        <div class="meal-chk-grid">${mealChks}</div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">屬性標籤</label>
+        <select class="form-select" id="f_stag">
+          <option value="" ${tVal === "" ? "selected" : ""}>一般常溫</option>
+          <option value="cold" ${tVal === "cold" ? "selected" : ""}>需保冷</option>
+          <option value="adjust" ${tVal === "adjust" ? "selected" : ""}>建議修正</option>
+          <option value="pending" ${tVal === "pending" ? "selected" : ""}>待確認</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label class="form-label">禁忌／過敏提醒（選填）</label>
+        <input class="form-input" id="f_swarn" value="${escapeHtml(item ? (item.warn || "") : "")}">
+      </div>
+    `,
+    onSave: function() {
+      const name = val("f_sname");
+      if (!name) { showToast("請填寫食材名稱"); return; }
+      const targetCatIdx = parseInt(val("f_scat"), 10) || 0;
+      const mealsChecked = [];
+      document.querySelectorAll('input[name="f_smeals"]:checked').forEach(function(cb) { mealsChecked.push(cb.value); });
+      const payload = {
+        id: item ? item.id : uid("sh"),
+        name: name,
+        qty: val("f_sqty") || "1 份",
+        rawNote: val("f_snote"),
+        meals: mealsChecked,
+        tag: val("f_stag"),
+        warn: val("f_swarn")
+      };
+      if (!payload.warn) delete payload.warn;
+
+      if (item) {
+        if (targetCatIdx !== curCatIdx) {
+          existingCat.items = existingCat.items.filter(function(i) { return i.id !== item.id; });
+          APP_DATA.shopping[targetCatIdx].items.push(payload);
+        } else {
+          Object.keys(item).forEach(function(k) { delete item[k]; });
+          Object.assign(item, payload);
+        }
+      } else {
+        APP_DATA.shopping[targetCatIdx].items.push(payload);
+      }
+      saveData();
+      renderAll();
+      closeEditor();
+    },
+    onDelete: item ? function() {
+      if (!confirm("確定刪除「" + item.name + "」？（若有菜色連動此食材，也會自動解除連動）")) return;
+      existingCat.items = existingCat.items.filter(function(i) { return i.id !== item.id; });
+      APP_DATA.menus.forEach(function(mg) {
+        mg.dishes.forEach(function(d) {
+          d.items.forEach(function(mi) { if (mi.shopId === item.id) mi.shopId = ""; });
+        });
+      });
+      delete state.checked[item.id];
+      saveData();
+      renderAll();
+      closeEditor();
+    } : null
+  });
+}
+
+function openCoolerEditor(coolerId) {
+  const cl = (APP_DATA.coolers || []).find(function(c) { return c.id === coolerId; });
+  if (!cl) return;
+  openEditor({
+    title: "編輯保冷袋內容",
+    html: `
+      <div class="form-group">
+        <label class="form-label">保冷袋標題</label>
+        <input class="form-input" id="f_cltitle" value="${escapeHtml(cl.title)}">
+      </div>
+      <div class="form-group">
+        <label class="form-label">分層內容（每行一層）</label>
+        <textarea class="form-textarea" id="f_cllayers" style="min-height:110px;">${escapeHtml(cl.layers.join("\n"))}</textarea>
+      </div>
+    `,
+    onSave: function() {
+      cl.title = val("f_cltitle") || cl.title;
+      cl.layers = val("f_cllayers").split("\n").map(function(s) { return s.trim(); }).filter(Boolean);
+      saveData();
+      renderCoolers();
+      closeEditor();
+    }
+  });
+}
+
+function openPrepEditor(phaseIdx, taskId) {
+  const phase = APP_DATA.prep[phaseIdx];
+  if (!phase) return;
+  const task = taskId ? phase.tasks.find(function(t) { return t.id === taskId; }) : null;
+  openEditor({
+    title: task ? "編輯準備任務（" + phase.phase + "）" : "新增準備任務（" + phase.phase + "）",
+    html: `
+      <div class="form-group">
+        <label class="form-label">任務內容</label>
+        <textarea class="form-textarea" id="f_ptext" style="min-height:110px;">${escapeHtml(task ? task.text : "")}</textarea>
+      </div>
+    `,
+    onSave: function() {
+      const txt = val("f_ptext");
+      if (!txt) { showToast("請填寫任務內容"); return; }
+      if (task) {
+        task.text = txt;
+      } else {
+        phase.tasks.push({ id: uid("pr"), text: txt });
+      }
+      saveData();
+      renderPrep();
+      closeEditor();
+    },
+    onDelete: task ? function() {
+      if (!confirm("確定刪除此任務？")) return;
+      phase.tasks = phase.tasks.filter(function(t) { return t.id !== task.id; });
+      delete state.checked[task.id];
+      saveData();
+      renderPrep();
+      closeEditor();
+    } : null
+  });
+}
+
+function openBurnerEditor(mealId, layId) {
+  const meal = getMealById(mealId);
+  if (!meal) return;
+  if (!Array.isArray(meal.layout)) meal.layout = [];
+  const lay = layId ? meal.layout.find(function(l) { return l.id === layId; }) : null;
+  openEditor({
+    title: lay ? "編輯爐具分工" : "新增爐具分工",
+    html: `
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+        <div class="form-group">
+          <label class="form-label">熱源（如 爐1、營火＋烤網）</label>
+          <input class="form-input" id="f_bslot" value="${escapeHtml(lay ? lay.slot : "爐1")}">
+        </div>
+        <div class="form-group">
+          <label class="form-label">鍋具（如 盆A → 鍋2）</label>
+          <input class="form-input" id="f_bpot" value="${escapeHtml(lay ? lay.pot : "盆A")}">
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">負責項目</label>
+        <textarea class="form-textarea" id="f_btask">${escapeHtml(lay ? lay.task : "")}</textarea>
+      </div>
+    `,
+    onSave: function() {
+      const task = val("f_btask");
+      if (!task) { showToast("請填寫負責項目"); return; }
+      if (lay) {
+        lay.slot = val("f_bslot") || "爐1";
+        lay.pot = val("f_bpot") || "—";
+        lay.task = task;
+      } else {
+        meal.layout.push({ id: uid("ly"), slot: val("f_bslot") || "爐1", pot: val("f_bpot") || "—", task: task });
+      }
+      saveData();
+      renderCooking();
+      closeEditor();
+    },
+    onDelete: lay ? function() {
+      if (!confirm("確定刪除此分工列？")) return;
+      meal.layout = meal.layout.filter(function(l) { return l.id !== lay.id; });
+      saveData();
+      renderCooking();
+      closeEditor();
+    } : null
+  });
+}
+
+function openStepEditor(mealId, stepId) {
+  const meal = getMealById(mealId);
+  if (!meal) return;
+  const step = stepId ? meal.steps.find(function(s) { return s.id === stepId; }) : null;
+  openEditor({
+    title: step ? "編輯烹調步驟（" + meal.label + "）" : "新增烹調步驟（" + meal.label + "）",
+    html: `
+      <div class="form-group">
+        <label class="form-label">步驟說明</label>
+        <textarea class="form-textarea" id="f_stext" style="min-height:120px;">${escapeHtml(step ? step.text : "")}</textarea>
+      </div>
+    `,
+    onSave: function() {
+      const txt = val("f_stext");
+      if (!txt) { showToast("請填寫步驟說明"); return; }
+      if (step) {
+        step.text = txt;
+      } else {
+        meal.steps.push({ id: uid("cs"), text: txt });
+      }
+      saveData();
+      renderCooking();
+      closeEditor();
+    },
+    onDelete: step ? function() {
+      if (!confirm("確定刪除此烹調步驟？")) return;
+      meal.steps = meal.steps.filter(function(s) { return s.id !== step.id; });
+      delete state.checked[step.id];
+      saveData();
+      renderCooking();
+      closeEditor();
+    } : null
+  });
+}
+
+function openTimerEditor(mealId, tmId) {
+  const meal = getMealById(mealId);
+  if (!meal) return;
+  if (!Array.isArray(meal.timers)) meal.timers = [];
+  const tm = tmId ? meal.timers.find(function(t) { return t.id === tmId; }) : null;
+  openEditor({
+    title: tm ? "編輯倒數計時器" : "新增倒數計時器",
+    html: `
+      <div class="form-group">
+        <label class="form-label">計時名稱</label>
+        <input class="form-input" id="f_tmlbl" placeholder="例：牛排靜置" value="${escapeHtml(tm ? tm.label : "")}">
+      </div>
+      <div class="form-group">
+        <label class="form-label">秒數（例：180 = 3 分鐘）</label>
+        <input class="form-input" type="number" min="10" id="f_tmsec" value="${tm ? tm.sec : 180}">
+      </div>
+    `,
+    onSave: function() {
+      const lbl = val("f_tmlbl");
+      const sec = Math.max(10, parseInt(val("f_tmsec"), 10) || 60);
+      if (!lbl) { showToast("請填寫名稱"); return; }
+      if (tm) {
+        tm.label = lbl;
+        tm.sec = sec;
+      } else {
+        meal.timers.push({ id: uid("tm"), label: lbl, sec: sec });
+      }
+      saveData();
+      renderCooking();
+      closeEditor();
+    },
+    onDelete: tm ? function() {
+      meal.timers = meal.timers.filter(function(t) { return t.id !== tm.id; });
+      saveData();
+      renderCooking();
+      closeEditor();
+    } : null
+  });
+}
+
+function openCoreGearEditor(gId) {
+  const g = gId ? APP_DATA.gear.core.find(function(x) { return x.id === gId; }) : null;
+  openEditor({
+    title: g ? "編輯核心廚具" : "新增核心廚具",
+    html: `
+      <div class="form-group">
+        <label class="form-label">名稱與數量</label>
+        <input class="form-input" id="f_gname" placeholder="例：平底鍋 × 2" value="${escapeHtml(g ? g.name : "")}">
+      </div>
+      <div class="form-group">
+        <label class="form-label">代號（如 鍋1 / 鍋2）</label>
+        <input class="form-input" id="f_galias" value="${escapeHtml(g ? (g.alias || "") : "")}">
+      </div>
+      <div class="form-group">
+        <label class="form-label">分工用途</label>
+        <textarea class="form-textarea" id="f_grole">${escapeHtml(g ? (g.role || "") : "")}</textarea>
+      </div>
+      <div class="form-group">
+        <label class="form-label">注意事項</label>
+        <input class="form-input" id="f_gnote" value="${escapeHtml(g ? (g.note || "") : "")}">
+      </div>
+    `,
+    onSave: function() {
+      const name = val("f_gname");
+      if (!name) { showToast("請填寫廚具名稱"); return; }
+      if (g) {
+        g.name = name;
+        g.alias = val("f_galias");
+        g.role = val("f_grole");
+        g.note = val("f_gnote");
+      } else {
+        APP_DATA.gear.core.push({ id: uid("gc"), name: name, alias: val("f_galias"), role: val("f_grole"), note: val("f_gnote") });
+      }
+      saveData();
+      renderGear();
+      closeEditor();
+    },
+    onDelete: g ? function() {
+      if (!confirm("確定刪除「" + g.name + "」？")) return;
+      APP_DATA.gear.core = APP_DATA.gear.core.filter(function(x) { return x.id !== g.id; });
+      delete state.checked[g.id];
+      saveData();
+      renderGear();
+      closeEditor();
+    } : null
+  });
+}
+
+function openExtraGearEditor(aId) {
+  const a = aId ? APP_DATA.gear.mustAdd.find(function(x) { return x.id === aId; }) : null;
+  openEditor({
+    title: a ? "編輯小工具／耗材" : "新增小工具／耗材",
+    html: `
+      <div class="form-group">
+        <label class="form-label">名稱與數量</label>
+        <input class="form-input" id="f_aname" value="${escapeHtml(a ? a.name : "")}">
+      </div>
+      <div class="form-group">
+        <label class="form-label">用途說明</label>
+        <input class="form-input" id="f_anote" value="${escapeHtml(a ? (a.note || "") : "")}">
+      </div>
+    `,
+    onSave: function() {
+      const name = val("f_aname");
+      if (!name) { showToast("請填寫名稱"); return; }
+      if (a) {
+        a.name = name;
+        a.note = val("f_anote");
+      } else {
+        APP_DATA.gear.mustAdd.push({ id: uid("ga"), name: name, note: val("f_anote") });
+      }
+      saveData();
+      renderGear();
+      closeEditor();
+    },
+    onDelete: a ? function() {
+      if (!confirm("確定刪除「" + a.name + "」？")) return;
+      APP_DATA.gear.mustAdd = APP_DATA.gear.mustAdd.filter(function(x) { return x.id !== a.id; });
+      delete state.checked[a.id];
+      saveData();
+      renderGear();
+      closeEditor();
+    } : null
+  });
+}
+
+function openMatrixEditor(mId) {
+  const r = mId ? APP_DATA.gear.matrix.find(function(x) { return x.id === mId; }) : null;
+  openEditor({
+    title: r ? "編輯廚具調度列" : "新增廚具調度列",
+    html: `
+      <div class="form-group"><label class="form-label">餐次</label><input class="form-input" id="f_mm" value="${escapeHtml(r ? r.meal : "")}"></div>
+      <div class="form-group"><label class="form-label">爐 1</label><input class="form-input" id="f_mb1" value="${escapeHtml(r ? r.b1 : "")}"></div>
+      <div class="form-group"><label class="form-label">爐 2</label><input class="form-input" id="f_mb2" value="${escapeHtml(r ? r.b2 : "")}"></div>
+      <div class="form-group"><label class="form-label">營火／烤網</label><input class="form-input" id="f_mfire" value="${escapeHtml(r ? r.fire : "—")}"></div>
+      <div class="form-group"><label class="form-label">緩衝盆</label><input class="form-input" id="f_mbuf" value="${escapeHtml(r ? r.buf : "")}"></div>
+    `,
+    onSave: function() {
+      const meal = val("f_mm");
+      if (!meal) { showToast("請填寫餐次"); return; }
+      if (r) {
+        r.meal = meal; r.b1 = val("f_mb1"); r.b2 = val("f_mb2"); r.fire = val("f_mfire"); r.buf = val("f_mbuf");
+      } else {
+        APP_DATA.gear.matrix.push({ id: uid("mx"), meal: meal, b1: val("f_mb1"), b2: val("f_mb2"), fire: val("f_mfire"), buf: val("f_mbuf") });
+      }
+      saveData();
+      renderGear();
+      closeEditor();
+    },
+    onDelete: r ? function() {
+      APP_DATA.gear.matrix = APP_DATA.gear.matrix.filter(function(x) { return x.id !== r.id; });
+      saveData();
+      renderGear();
+      closeEditor();
+    } : null
+  });
+}
+
+function openRestEditor(rId) {
+  const r = rId ? APP_DATA.restrictions.find(function(x) { return x.id === rId; }) : null;
+  const tp = r ? r.type : "avoid";
+  openEditor({
+    title: r ? "編輯飲食禁忌" : "新增飲食禁忌",
+    html: `
+      <div class="form-group"><label class="form-label">隊員姓名</label><input class="form-input" id="f_rname" value="${escapeHtml(r ? r.name : "")}"></div>
+      <div class="form-group">
+        <label class="form-label">類型</label>
+        <select class="form-select" id="f_rtype">
+          <option value="avoid" ${tp === "avoid" ? "selected" : ""}>不吃／忌口</option>
+          <option value="allergy" ${tp === "allergy" ? "selected" : ""}>過敏／特殊醫療狀況</option>
+        </select>
+      </div>
+      <div class="form-group"><label class="form-label">內容</label><input class="form-input" id="f_rtext" value="${escapeHtml(r ? r.text : "")}"></div>
+      <div class="form-group"><label class="form-label">菜單對應影響／備註</label><textarea class="form-textarea" id="f_rimpact">${escapeHtml(r ? (r.impact || "") : "")}</textarea></div>
+    `,
+    onSave: function() {
+      const name = val("f_rname");
+      if (!name) { showToast("請填寫姓名"); return; }
+      if (r) {
+        r.name = name; r.type = val("f_rtype"); r.text = val("f_rtext"); r.impact = val("f_rimpact");
+      } else {
+        APP_DATA.restrictions.push({ id: uid("rs"), name: name, type: val("f_rtype"), text: val("f_rtext"), impact: val("f_rimpact") });
+      }
+      saveData();
+      renderRestrictions();
+      closeEditor();
+    },
+    onDelete: r ? function() {
+      APP_DATA.restrictions = APP_DATA.restrictions.filter(function(x) { return x.id !== r.id; });
+      saveData();
+      renderRestrictions();
+      closeEditor();
+    } : null
+  });
+}
+
+/* ---------- CAMP TIMER ---------- */
+let timerInterval = null;
+let timerEnd = 0;
+
+function formatTime(sec) {
+  const m = Math.floor(sec / 60);
+  const s = sec % 60;
+  return String(m).padStart(2, "0") + ":" + String(s).padStart(2, "0");
+}
+
+function beepDone() {
+  try {
+    const ctx = new (window.AudioContext || window.webkitAudioContext)();
+    [0, 0.25, 0.5].forEach(function(offset) {
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = "sine";
+      osc.frequency.value = 880;
+      gain.gain.value = 0.2;
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(ctx.currentTime + offset);
+      osc.stop(ctx.currentTime + offset + 0.16);
+    });
+  } catch (e) {}
+}
+
+function startTimer(label, seconds) {
+  stopTimer(true);
+  timerEnd = Date.now() + seconds * 1000;
+  document.getElementById("timerLabel").textContent = label;
+  document.getElementById("timerDisplay").textContent = formatTime(seconds);
+  document.getElementById("floatingTimer").classList.add("show");
+  showToast("已啟動「" + label + "」計時");
+
+  timerInterval = setInterval(function() {
+    const rem = Math.max(0, Math.round((timerEnd - Date.now()) / 1000));
+    document.getElementById("timerDisplay").textContent = formatTime(rem);
+    if (rem <= 0) {
+      clearInterval(timerInterval);
+      timerInterval = null;
+      beepDone();
+      showToast("⏰ 「" + label + "」時間到！");
+      setTimeout(function() { document.getElementById("floatingTimer").classList.remove("show"); }, 4000);
+    }
+  }, 500);
+}
+
+function stopTimer(silent) {
+  if (timerInterval) {
+    clearInterval(timerInterval);
+    timerInterval = null;
+  }
+  document.getElementById("floatingTimer").classList.remove("show");
+  if (!silent) showToast("已取消計時");
+}
+
+/* ---------- EVENT DELEGATION & BINDINGS ---------- */
+document.addEventListener("change", function(e) {
+  const chk = e.target.closest("input[data-check]");
+  if (chk) {
+    toggleCheck(chk.dataset.check);
+  }
+});
+
+document.addEventListener("click", function(e) {
+  // Bottom nav
+  const navBtn = e.target.closest(".nav-btn[data-tab]");
+  if (navBtn) { switchTab(navBtn.dataset.tab); return; }
+
+  // Menu meal chip
+  const mmChip = e.target.closest("[data-menu-meal]");
+  if (mmChip) {
+    state.activeMenuMeal = mmChip.dataset.menuMeal;
+    saveState();
+    renderMenuMealTabs();
+    renderMenus();
+    return;
+  }
+
+  // Shop filter chip
+  const sfChip = e.target.closest("[data-shop-filter]");
+  if (sfChip) {
+    state.shopFilter = sfChip.dataset.shopFilter;
+    saveState();
+    renderShopFilters();
+    renderShopping();
+    return;
+  }
+
+  // Cook meal chip
+  const cmChip = e.target.closest("[data-cook-meal]");
+  if (cmChip) {
+    state.activeCookMeal = cmChip.dataset.cookMeal;
+    saveState();
+    renderCookMealTabs();
+    renderCooking();
+    return;
+  }
+
+  // Go to menu from cooking
+  const gMenu = e.target.closest("[data-goto-menu]");
+  if (gMenu) {
+    state.activeMenuMeal = gMenu.dataset.gotoMenu;
+    saveState();
+    renderMenuMealTabs();
+    renderMenus();
+    switchTab("menus");
+    return;
+  }
+
+  // Timer button
+  const tmBtn = e.target.closest("[data-timer-label]");
+  if (tmBtn) {
+    startTimer(tmBtn.dataset.timerLabel, parseInt(tmBtn.dataset.timerSec, 10) || 60);
+    return;
+  }
+
+  // Edit action buttons (stop label click!)
+  const actBtn = e.target.closest("[data-action]");
+  if (actBtn) {
+    e.preventDefault();
+    e.stopPropagation();
+    const act = actBtn.dataset.action;
+    if (act === "edit-meal-meta") openMealMetaEditor(actBtn.dataset.meal);
+    else if (act === "add-dish") openDishEditor(actBtn.dataset.meal, null);
+    else if (act === "edit-dish") openDishEditor(actBtn.dataset.meal, actBtn.dataset.dish);
+    else if (act === "add-dish-item") openDishItemEditor(actBtn.dataset.meal, actBtn.dataset.dish, null);
+    else if (act === "edit-dish-item") openDishItemEditor(actBtn.dataset.meal, actBtn.dataset.dish, actBtn.dataset.item);
+    else if (act === "edit-shop") openShoppingEditor(parseInt(actBtn.dataset.cat, 10), actBtn.dataset.item);
+    else if (act === "edit-cooler") openCoolerEditor(actBtn.dataset.id);
+    else if (act === "add-prep") openPrepEditor(parseInt(actBtn.dataset.phase, 10), null);
+    else if (act === "edit-prep") openPrepEditor(parseInt(actBtn.dataset.phase, 10), actBtn.dataset.task);
+    else if (act === "add-burner") openBurnerEditor(actBtn.dataset.meal, null);
+    else if (act === "edit-burner") openBurnerEditor(actBtn.dataset.meal, actBtn.dataset.id);
+    else if (act === "add-step") openStepEditor(actBtn.dataset.meal, null);
+    else if (act === "edit-step") openStepEditor(actBtn.dataset.meal, actBtn.dataset.step);
+    else if (act === "add-timer") openTimerEditor(actBtn.dataset.meal, null);
+    else if (act === "edit-timer") openTimerEditor(actBtn.dataset.meal, actBtn.dataset.id);
+    else if (act === "edit-core-gear") openCoreGearEditor(actBtn.dataset.id);
+    else if (act === "edit-extra-gear") openExtraGearEditor(actBtn.dataset.id);
+    else if (act === "edit-matrix") openMatrixEditor(actBtn.dataset.id);
+    else if (act === "edit-rest") openRestEditor(actBtn.dataset.id);
+    return;
+  }
+
+  // Collapse header
+  const colHead = e.target.closest("[data-collapse]");
+  if (colHead) {
+    toggleCollapse(colHead.dataset.collapse);
+    return;
+  }
+});
+
+// Static control bindings
+document.getElementById("btnModePhone").addEventListener("click", function() { setViewMode("phone"); });
+document.getElementById("btnModeDesktop").addEventListener("click", function() { setViewMode("desktop"); });
+document.getElementById("btnPrint").addEventListener("click", function() { window.print(); });
+document.getElementById("btnTheme").addEventListener("click", toggleTheme);
+document.getElementById("btnEditMode").addEventListener("click", toggleEditMode);
+document.getElementById("btnSaveModal").addEventListener("click", openSaveModal);
+document.getElementById("btnRestrictions").addEventListener("click", openRestrictionsModal);
+document.getElementById("btnBannerExport").addEventListener("click", openSaveModal);
+document.getElementById("btnDirtyExport").addEventListener("click", openSaveModal);
+
+document.getElementById("btnMenuOnlyUnbought").addEventListener("click", function() {
+  state.onlyUnboughtInMenu = !state.onlyUnboughtInMenu;
+  saveState();
+  renderMenus();
+});
+
+document.getElementById("shopSearch").addEventListener("input", renderShopping);
+document.getElementById("btnCopyUnbought").addEventListener("click", copyUncheckedShopping);
+document.getElementById("btnAddShoppingItem").addEventListener("click", function() { openShoppingEditor(0, null); });
+document.getElementById("btnResetShop").addEventListener("click", function() { resetGroup("shop"); });
+document.getElementById("btnResetPrep").addEventListener("click", function() { resetGroup("prep"); });
+document.getElementById("btnResetGear").addEventListener("click", function() { resetGroup("gear"); });
+
+document.getElementById("btnAddCoreGear").addEventListener("click", function() { openCoreGearEditor(null); });
+document.getElementById("btnAddExtraGear").addEventListener("click", function() { openExtraGearEditor(null); });
+document.getElementById("btnAddMatrix").addEventListener("click", function() { openMatrixEditor(null); });
+document.getElementById("btnAddRest").addEventListener("click", function() { openRestEditor(null); });
+
+document.getElementById("btnStopTimer").addEventListener("click", function() { stopTimer(false); });
+document.getElementById("btnCloseRest").addEventListener("click", closeRestrictionsModal);
+document.getElementById("restModal").addEventListener("click", function(e) { if (e.target === this) closeRestrictionsModal(); });
+document.getElementById("btnCloseSave").addEventListener("click", closeSaveModal);
+document.getElementById("saveModal").addEventListener("click", function(e) { if (e.target === this) closeSaveModal(); });
+document.getElementById("btnForceLocalSave").addEventListener("click", function() { saveData(false); });
+document.getElementById("btnEditMeta").addEventListener("click", function() { closeSaveModal(); openMetaEditor(); });
+document.getElementById("btnDownloadHtml").addEventListener("click", handleDownloadHtml);
+document.getElementById("btnExportJson").addEventListener("click", handleExportJson);
+document.getElementById("btnCopyJson").addEventListener("click", handleCopyJson);
+document.getElementById("inputImportJson").addEventListener("change", function(e) { handleImportJson(e.target.files[0]); e.target.value = ""; });
+document.getElementById("btnResetData").addEventListener("click", handleResetData);
+
+document.getElementById("btnCloseEditor").addEventListener("click", closeEditor);
+document.getElementById("btnEditorCancel").addEventListener("click", closeEditor);
+document.getElementById("editorModal").addEventListener("click", function(e) { if (e.target === this) closeEditor(); });
+document.getElementById("btnEditorSave").addEventListener("click", function() { if (currentEditorSave) currentEditorSave(); });
+document.getElementById("btnEditorDelete").addEventListener("click", function() { if (currentEditorDelete) currentEditorDelete(); });
+
+/* ---------- INIT ---------- */
+applyTheme();
+setViewMode(state.viewMode || "phone");
+applyEditMode();
+renderAll();
+</script>
+</body>
+</html>
